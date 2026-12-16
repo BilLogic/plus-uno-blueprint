@@ -1,0 +1,4244 @@
+{
+  "version": 1,
+  "issue": 803,
+  "operations": [
+    {
+      "key": "a1-path",
+      "operation": "create_path_at_status",
+      "target": {
+        "table": "paths",
+        "where": {
+          "scenario_id": "a0000000-0000-4000-8000-000000000120",
+          "name": "Logged out mid-task"
+        }
+      },
+      "expected": null,
+      "value": {
+        "kind": "exception",
+        "status": "live",
+        "summary": "The app logs the tutor out mid-task. They see 'You have been logged out', click 'Click here to log back in' and sign in again with Google. Returning them to the page they were on is a redesign proposal."
+      },
+      "input": {
+        "lane_source_path_id": "a0000000-0000-4000-8000-000000000800"
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Clarity, PLUS web app, sessions that clicked the control, 16 Nov to 16 Dec 2026 (a ranking, not totals): 'Click here to log back in' about 270 sessions across Sessions, Session view, Home, Lesson and Reflection"
+      ]
+    },
+    {
+      "key": "a1-step",
+      "operation": "add_step",
+      "target": {
+        "table": "steps",
+        "where": {
+          "scenario_id": "a0000000-0000-4000-8000-000000000120",
+          "name": "Session times out"
+        }
+      },
+      "expected": null,
+      "value": {
+        "name": "Session times out",
+        "summary": "The app ends the session while the tutor is working and shows a logged-out notice."
+      },
+      "input": {
+        "path_id": {
+          "ref": "a1-path"
+        }
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Clarity, PLUS web app, sessions that clicked the control, 16 Nov to 16 Dec 2026 (a ranking, not totals): 'Click here to log back in' about 270 sessions across Sessions, Session view, Home, Lesson and Reflection"
+      ]
+    },
+    {
+      "key": "a1-trim",
+      "operation": "set_path_steps",
+      "target": {
+        "table": "paths",
+        "id": {
+          "ref": "a1-path"
+        },
+        "withSteps": true
+      },
+      "expected": {
+        "scenario_id": "a0000000-0000-4000-8000-000000000120",
+        "step_ids": [
+          "a0000000-0000-4000-8000-000000000821",
+          "a0000000-0000-4000-8000-000000000822",
+          "a0000000-0000-4000-8000-000000000823",
+          "a0000000-0000-4000-8000-000000000826",
+          "a0000000-0000-4000-8000-000000000827",
+          "a0000000-0000-4000-8000-000000000824",
+          "a0000000-0000-4000-8000-000000000825",
+          "a0000000-0000-4000-8000-000000000829",
+          "e0000000-0000-4000-8000-000000000603",
+          {
+            "ref": "a1-step"
+          }
+        ]
+      },
+      "value": {
+        "step_ids": [
+          {
+            "ref": "a1-step"
+          },
+          "a0000000-0000-4000-8000-000000000829"
+        ]
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Clarity, PLUS web app, sessions that clicked the control, 16 Nov to 16 Dec 2026 (a ranking, not totals): 'Click here to log back in' about 270 sessions across Sessions, Session view, Home, Lesson and Reflection"
+      ]
+    },
+    {
+      "key": "a1-rt-timeout",
+      "operation": "upsert_cell_at_status",
+      "target": {
+        "table": "cells",
+        "where": {
+          "path_id": {
+            "ref": "a1-path"
+          },
+          "lane_id": {
+            "lookup": {
+              "table": "lanes",
+              "where": {
+                "path_id": {
+                  "ref": "a1-path"
+                },
+                "name": "Regular Tutor"
+              }
+            }
+          },
+          "step_id": {
+            "ref": "a1-step"
+          },
+          "position": 0
+        }
+      },
+      "expected": null,
+      "value": {
+        "content": "Sees 'You have been logged out' mid-task and clicks 'Click here to log back in'.",
+        "status": "live"
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Clarity, PLUS web app, sessions that clicked the control, 16 Nov to 16 Dec 2026 (a ranking, not totals): 'Click here to log back in' about 270 sessions across Sessions, Session view, Home, Lesson and Reflection"
+      ]
+    },
+    {
+      "key": "a1-rt-login",
+      "operation": "upsert_cell_at_status",
+      "target": {
+        "table": "cells",
+        "where": {
+          "path_id": {
+            "ref": "a1-path"
+          },
+          "lane_id": {
+            "lookup": {
+              "table": "lanes",
+              "where": {
+                "path_id": {
+                  "ref": "a1-path"
+                },
+                "name": "Regular Tutor"
+              }
+            }
+          },
+          "step_id": "a0000000-0000-4000-8000-000000000829",
+          "position": 0
+        }
+      },
+      "expected": null,
+      "value": {
+        "content": "Signs back in with their Google account.",
+        "status": "live"
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Clarity, PLUS web app, sessions that clicked the control, 16 Nov to 16 Dec 2026 (a ranking, not totals): 'Click here to log back in' about 270 sessions across Sessions, Session view, Home, Lesson and Reflection"
+      ]
+    },
+    {
+      "key": "a1-fsa-return",
+      "operation": "upsert_cell_at_status",
+      "target": {
+        "table": "cells",
+        "where": {
+          "path_id": {
+            "ref": "a1-path"
+          },
+          "lane_id": {
+            "lookup": {
+              "table": "lanes",
+              "where": {
+                "path_id": {
+                  "ref": "a1-path"
+                },
+                "name": "Front Stage Actions"
+              }
+            }
+          },
+          "step_id": "a0000000-0000-4000-8000-000000000829",
+          "position": 0
+        }
+      },
+      "expected": null,
+      "value": {
+        "content": "Returns the tutor to the page they were on after they sign back in.",
+        "status": "proposed"
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Clarity, PLUS web app, sessions that clicked the control, 16 Nov to 16 Dec 2026 (a ranking, not totals): 'Click here to log back in' about 270 sessions across Sessions, Session view, Home, Lesson and Reflection"
+      ]
+    },
+    {
+      "key": "a1-rt-timeout-ev",
+      "operation": "add_evidence",
+      "target": {
+        "table": "evidence",
+        "where": {
+          "service_id": "a0000000-0000-4000-8000-000000000001",
+          "cell_id": {
+            "ref": "a1-rt-timeout"
+          },
+          "cell_key": {
+            "ref": "a1-rt-timeout",
+            "field": "cell_key"
+          },
+          "title": "Flow map 16 Dec: Logged out mid-task, Clarity log back in"
+        }
+      },
+      "expected": null,
+      "value": {
+        "kind": "analytics",
+        "title": "Flow map 16 Dec: Logged out mid-task, Clarity log back in",
+        "note": "Clarity, 16 Nov to 16 Dec 2026: 'Click here to log back in' clicked in about 270 sessions, on Sessions, Session view, Home, Lesson and Reflection pages."
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Clarity, PLUS web app, sessions that clicked the control, 16 Nov to 16 Dec 2026 (a ranking, not totals): 'Click here to log back in' about 270 sessions across Sessions, Session view, Home, Lesson and Reflection"
+      ]
+    },
+    {
+      "key": "a2-path",
+      "operation": "create_path_at_status",
+      "target": {
+        "table": "paths",
+        "where": {
+          "scenario_id": "a0000000-0000-4000-8000-000000000128",
+          "name": "Taken back by the tutor"
+        }
+      },
+      "expected": null,
+      "value": {
+        "kind": "variant",
+        "status": "live",
+        "summary": "The tutor withdraws a call-off that is still pending. The request leaves the supervisor's Approvals queue and the session stays on the tutor's schedule."
+      },
+      "input": {
+        "lane_source_path_id": "a0000000-0000-4000-8000-000000000808"
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Clarity, PLUS web app, sessions that clicked the control, 16 Nov to 16 Dec 2026 (a ranking, not totals): Withdraw Request 1, Confirm Withdrawal 1",
+        "Storybook CallOffWithdraw (redesign)"
+      ]
+    },
+    {
+      "key": "a2-step",
+      "operation": "add_step",
+      "target": {
+        "table": "steps",
+        "where": {
+          "scenario_id": "a0000000-0000-4000-8000-000000000128",
+          "name": "Withdraws the call-off"
+        }
+      },
+      "expected": null,
+      "value": {
+        "name": "Withdraws the call-off",
+        "summary": "The tutor takes back a pending call-off request."
+      },
+      "input": {
+        "path_id": {
+          "ref": "a2-path"
+        }
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Clarity, PLUS web app, sessions that clicked the control, 16 Nov to 16 Dec 2026 (a ranking, not totals): Withdraw Request 1, Confirm Withdrawal 1",
+        "Storybook CallOffWithdraw (redesign)"
+      ]
+    },
+    {
+      "key": "a2-trim",
+      "operation": "set_path_steps",
+      "target": {
+        "table": "paths",
+        "id": {
+          "ref": "a2-path"
+        },
+        "withSteps": true
+      },
+      "expected": {
+        "scenario_id": "a0000000-0000-4000-8000-000000000128",
+        "step_ids": [
+          "a0000000-0000-4000-8000-000000000940",
+          "a0000000-0000-4000-8000-000000000941",
+          "a0000000-0000-4000-8000-000000000943",
+          "a0000000-0000-4000-8000-000000000944",
+          "a0000000-0000-4000-8000-000000000945",
+          {
+            "ref": "a2-step"
+          }
+        ]
+      },
+      "value": {
+        "step_ids": [
+          "a0000000-0000-4000-8000-000000000941",
+          {
+            "ref": "a2-step"
+          }
+        ]
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Clarity, PLUS web app, sessions that clicked the control, 16 Nov to 16 Dec 2026 (a ranking, not totals): Withdraw Request 1, Confirm Withdrawal 1",
+        "Storybook CallOffWithdraw (redesign)"
+      ]
+    },
+    {
+      "key": "a2-rt-file",
+      "operation": "upsert_cell_at_status",
+      "target": {
+        "table": "cells",
+        "where": {
+          "path_id": {
+            "ref": "a2-path"
+          },
+          "lane_id": {
+            "lookup": {
+              "table": "lanes",
+              "where": {
+                "path_id": {
+                  "ref": "a2-path"
+                },
+                "name": "Regular Tutor"
+              }
+            }
+          },
+          "step_id": "a0000000-0000-4000-8000-000000000941",
+          "position": 0
+        }
+      },
+      "expected": null,
+      "value": {
+        "content": "Has a call-off request still pending.",
+        "status": "live"
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Clarity, PLUS web app, sessions that clicked the control, 16 Nov to 16 Dec 2026 (a ranking, not totals): Withdraw Request 1, Confirm Withdrawal 1",
+        "Storybook CallOffWithdraw (redesign)"
+      ]
+    },
+    {
+      "key": "a2-rt-withdraw",
+      "operation": "upsert_cell_at_status",
+      "target": {
+        "table": "cells",
+        "where": {
+          "path_id": {
+            "ref": "a2-path"
+          },
+          "lane_id": {
+            "lookup": {
+              "table": "lanes",
+              "where": {
+                "path_id": {
+                  "ref": "a2-path"
+                },
+                "name": "Regular Tutor"
+              }
+            }
+          },
+          "step_id": {
+            "ref": "a2-step"
+          },
+          "position": 0
+        }
+      },
+      "expected": null,
+      "value": {
+        "content": "Withdraws the pending call-off and confirms.",
+        "status": "live"
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Clarity, PLUS web app, sessions that clicked the control, 16 Nov to 16 Dec 2026 (a ranking, not totals): Withdraw Request 1, Confirm Withdrawal 1",
+        "Storybook CallOffWithdraw (redesign)"
+      ]
+    },
+    {
+      "key": "a2-bsa",
+      "operation": "upsert_cell_at_status",
+      "target": {
+        "table": "cells",
+        "where": {
+          "path_id": {
+            "ref": "a2-path"
+          },
+          "lane_id": {
+            "lookup": {
+              "table": "lanes",
+              "where": {
+                "path_id": {
+                  "ref": "a2-path"
+                },
+                "name": "Back Stage Actions"
+              }
+            }
+          },
+          "step_id": {
+            "ref": "a2-step"
+          },
+          "position": 0
+        }
+      },
+      "expected": null,
+      "value": {
+        "content": "Removes the request from the supervisor's Approvals queue; the session stays on the tutor's schedule.",
+        "status": "live"
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Clarity, PLUS web app, sessions that clicked the control, 16 Nov to 16 Dec 2026 (a ranking, not totals): Withdraw Request 1, Confirm Withdrawal 1",
+        "Storybook CallOffWithdraw (redesign)"
+      ]
+    },
+    {
+      "key": "a2-rt-withdraw-ev",
+      "operation": "add_evidence",
+      "target": {
+        "table": "evidence",
+        "where": {
+          "service_id": "a0000000-0000-4000-8000-000000000001",
+          "cell_id": {
+            "ref": "a2-rt-withdraw"
+          },
+          "cell_key": {
+            "ref": "a2-rt-withdraw",
+            "field": "cell_key"
+          },
+          "title": "Flow map 16 Dec: Taken back by the tutor, Clarity"
+        }
+      },
+      "expected": null,
+      "value": {
+        "kind": "analytics",
+        "title": "Flow map 16 Dec: Taken back by the tutor, Clarity",
+        "note": "Clarity, 16 Nov to 16 Dec 2026: Withdraw Request 1 session, Confirm Withdrawal 1 session. Thin sample."
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Clarity, PLUS web app, sessions that clicked the control, 16 Nov to 16 Dec 2026 (a ranking, not totals): Withdraw Request 1, Confirm Withdrawal 1",
+        "Storybook CallOffWithdraw (redesign)"
+      ]
+    },
+    {
+      "key": "a3-path",
+      "operation": "create_path_at_status",
+      "target": {
+        "table": "paths",
+        "where": {
+          "scenario_id": "c3000000-0000-4000-8000-000000000001",
+          "name": "Student missing from the roster"
+        }
+      },
+      "expected": null,
+      "value": {
+        "kind": "exception",
+        "status": "live",
+        "summary": "A student the tutor worked with is not on the reflection roster. The tutor clicks 'I can't find the student' and asks for a roster change in Slack, which leads to Roster Changes."
+      },
+      "input": {
+        "lane_source_path_id": "c3000000-0000-4000-8000-000000000002"
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Clarity, PLUS web app, sessions that clicked the control, 16 Nov to 16 Dec 2026 (a ranking, not totals): 'I can't find the student' 30 Reflection sessions"
+      ]
+    },
+    {
+      "key": "a3-step",
+      "operation": "add_step",
+      "target": {
+        "table": "steps",
+        "where": {
+          "scenario_id": "c3000000-0000-4000-8000-000000000001",
+          "name": "Report the missing student"
+        }
+      },
+      "expected": null,
+      "value": {
+        "name": "Report the missing student",
+        "summary": "The tutor flags a student who is not on the roster."
+      },
+      "input": {
+        "path_id": {
+          "ref": "a3-path"
+        }
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Clarity, PLUS web app, sessions that clicked the control, 16 Nov to 16 Dec 2026 (a ranking, not totals): 'I can't find the student' 30 Reflection sessions"
+      ]
+    },
+    {
+      "key": "a3-trim",
+      "operation": "set_path_steps",
+      "target": {
+        "table": "paths",
+        "id": {
+          "ref": "a3-path"
+        },
+        "withSteps": true
+      },
+      "expected": {
+        "scenario_id": "c3000000-0000-4000-8000-000000000001",
+        "step_ids": [
+          "c3000000-0000-4000-8000-000000000020",
+          "c3000000-0000-4000-8000-000000000021",
+          "c3000000-0000-4000-8000-000000000022",
+          "c3000000-0000-4000-8000-000000000023",
+          "c3000000-0000-4000-8000-000000000024",
+          "c3000000-0000-4000-8000-000000000025",
+          {
+            "ref": "a3-step"
+          }
+        ]
+      },
+      "value": {
+        "step_ids": [
+          "c3000000-0000-4000-8000-000000000020",
+          "c3000000-0000-4000-8000-000000000022",
+          {
+            "ref": "a3-step"
+          }
+        ]
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Clarity, PLUS web app, sessions that clicked the control, 16 Nov to 16 Dec 2026 (a ranking, not totals): 'I can't find the student' 30 Reflection sessions"
+      ]
+    },
+    {
+      "key": "a3-rt-find",
+      "operation": "upsert_cell_at_status",
+      "target": {
+        "table": "cells",
+        "where": {
+          "path_id": {
+            "ref": "a3-path"
+          },
+          "lane_id": {
+            "lookup": {
+              "table": "lanes",
+              "where": {
+                "path_id": {
+                  "ref": "a3-path"
+                },
+                "name": "Regular Tutor"
+              }
+            }
+          },
+          "step_id": "c3000000-0000-4000-8000-000000000022",
+          "position": 0
+        }
+      },
+      "expected": null,
+      "value": {
+        "content": "Cannot find a student on the roster and clicks 'I can't find the student'.",
+        "status": "live"
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Clarity, PLUS web app, sessions that clicked the control, 16 Nov to 16 Dec 2026 (a ranking, not totals): 'I can't find the student' 30 Reflection sessions"
+      ]
+    },
+    {
+      "key": "a3-rt-slack",
+      "operation": "upsert_cell_at_status",
+      "target": {
+        "table": "cells",
+        "where": {
+          "path_id": {
+            "ref": "a3-path"
+          },
+          "lane_id": {
+            "lookup": {
+              "table": "lanes",
+              "where": {
+                "path_id": {
+                  "ref": "a3-path"
+                },
+                "name": "Regular Tutor"
+              }
+            }
+          },
+          "step_id": {
+            "ref": "a3-step"
+          },
+          "position": 0
+        }
+      },
+      "expected": null,
+      "value": {
+        "content": "Asks for a roster change in Slack so the student can be added.",
+        "status": "live"
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Clarity, PLUS web app, sessions that clicked the control, 16 Nov to 16 Dec 2026 (a ranking, not totals): 'I can't find the student' 30 Reflection sessions"
+      ]
+    },
+    {
+      "key": "a3-rt-find-ev",
+      "operation": "add_evidence",
+      "target": {
+        "table": "evidence",
+        "where": {
+          "service_id": "a0000000-0000-4000-8000-000000000001",
+          "cell_id": {
+            "ref": "a3-rt-find"
+          },
+          "cell_key": {
+            "ref": "a3-rt-find",
+            "field": "cell_key"
+          },
+          "title": "Flow map 16 Dec: Student missing from the roster, Clarity"
+        }
+      },
+      "expected": null,
+      "value": {
+        "kind": "analytics",
+        "title": "Flow map 16 Dec: Student missing from the roster, Clarity",
+        "note": "Clarity, 16 Nov to 16 Dec 2026: 'I can't find the student' clicked in 30 Reflection sessions."
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Clarity, PLUS web app, sessions that clicked the control, 16 Nov to 16 Dec 2026 (a ranking, not totals): 'I can't find the student' 30 Reflection sessions"
+      ]
+    },
+    {
+      "key": "a4-path",
+      "operation": "create_path_at_status",
+      "target": {
+        "table": "paths",
+        "where": {
+          "scenario_id": "c3000000-0000-4000-8000-000000000001",
+          "name": "Recording added after submitting"
+        }
+      },
+      "expected": null,
+      "value": {
+        "kind": "variant",
+        "status": "live",
+        "summary": "The tutor comes back after submitting to add or replace the session recording, then saves the reflection again."
+      },
+      "input": {
+        "lane_source_path_id": "c3000000-0000-4000-8000-000000000002"
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Help Center: Complete and Manage Session Reflections (editing a submitted reflection can replace a recording or add a file)",
+        "Storybook Sessions row action (proposed)"
+      ]
+    },
+    {
+      "key": "a4-step",
+      "operation": "add_step",
+      "target": {
+        "table": "steps",
+        "where": {
+          "scenario_id": "c3000000-0000-4000-8000-000000000001",
+          "name": "Add or replace the recording"
+        }
+      },
+      "expected": null,
+      "value": {
+        "name": "Add or replace the recording",
+        "summary": "The tutor uploads the recording to an already submitted reflection."
+      },
+      "input": {
+        "path_id": {
+          "ref": "a4-path"
+        }
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Help Center: Complete and Manage Session Reflections (editing a submitted reflection can replace a recording or add a file)",
+        "Storybook Sessions row action (proposed)"
+      ]
+    },
+    {
+      "key": "a4-trim",
+      "operation": "set_path_steps",
+      "target": {
+        "table": "paths",
+        "id": {
+          "ref": "a4-path"
+        },
+        "withSteps": true
+      },
+      "expected": {
+        "scenario_id": "c3000000-0000-4000-8000-000000000001",
+        "step_ids": [
+          "c3000000-0000-4000-8000-000000000020",
+          "c3000000-0000-4000-8000-000000000021",
+          "c3000000-0000-4000-8000-000000000022",
+          "c3000000-0000-4000-8000-000000000023",
+          "c3000000-0000-4000-8000-000000000024",
+          "c3000000-0000-4000-8000-000000000025",
+          {
+            "ref": "a4-step"
+          }
+        ]
+      },
+      "value": {
+        "step_ids": [
+          "c3000000-0000-4000-8000-000000000020",
+          {
+            "ref": "a4-step"
+          },
+          "c3000000-0000-4000-8000-000000000025"
+        ]
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Help Center: Complete and Manage Session Reflections (editing a submitted reflection can replace a recording or add a file)",
+        "Storybook Sessions row action (proposed)"
+      ]
+    },
+    {
+      "key": "a4-rt-open",
+      "operation": "upsert_cell_at_status",
+      "target": {
+        "table": "cells",
+        "where": {
+          "path_id": {
+            "ref": "a4-path"
+          },
+          "lane_id": {
+            "lookup": {
+              "table": "lanes",
+              "where": {
+                "path_id": {
+                  "ref": "a4-path"
+                },
+                "name": "Regular Tutor"
+              }
+            }
+          },
+          "step_id": "c3000000-0000-4000-8000-000000000020",
+          "position": 0
+        }
+      },
+      "expected": null,
+      "value": {
+        "content": "Opens their submitted reflection from Reflections.",
+        "status": "live"
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Help Center: Complete and Manage Session Reflections (editing a submitted reflection can replace a recording or add a file)",
+        "Storybook Sessions row action (proposed)"
+      ]
+    },
+    {
+      "key": "a4-fst-row",
+      "operation": "upsert_cell_at_status",
+      "target": {
+        "table": "cells",
+        "where": {
+          "path_id": {
+            "ref": "a4-path"
+          },
+          "lane_id": {
+            "lookup": {
+              "table": "lanes",
+              "where": {
+                "path_id": {
+                  "ref": "a4-path"
+                },
+                "name": "Front Stage Touchpoints"
+              }
+            }
+          },
+          "step_id": "c3000000-0000-4000-8000-000000000020",
+          "position": 0
+        }
+      },
+      "expected": null,
+      "value": {
+        "content": "Sessions row action to add a recording",
+        "status": "proposed",
+        "summary": "The redesign puts an add-recording action on the session's row in Sessions."
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Help Center: Complete and Manage Session Reflections (editing a submitted reflection can replace a recording or add a file)",
+        "Storybook Sessions row action (proposed)"
+      ]
+    },
+    {
+      "key": "a4-rt-upload",
+      "operation": "upsert_cell_at_status",
+      "target": {
+        "table": "cells",
+        "where": {
+          "path_id": {
+            "ref": "a4-path"
+          },
+          "lane_id": {
+            "lookup": {
+              "table": "lanes",
+              "where": {
+                "path_id": {
+                  "ref": "a4-path"
+                },
+                "name": "Regular Tutor"
+              }
+            }
+          },
+          "step_id": {
+            "ref": "a4-step"
+          },
+          "position": 0
+        }
+      },
+      "expected": null,
+      "value": {
+        "content": "Adds or replaces the session recording.",
+        "status": "live"
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Help Center: Complete and Manage Session Reflections (editing a submitted reflection can replace a recording or add a file)",
+        "Storybook Sessions row action (proposed)"
+      ]
+    },
+    {
+      "key": "a4-rt-save",
+      "operation": "upsert_cell_at_status",
+      "target": {
+        "table": "cells",
+        "where": {
+          "path_id": {
+            "ref": "a4-path"
+          },
+          "lane_id": {
+            "lookup": {
+              "table": "lanes",
+              "where": {
+                "path_id": {
+                  "ref": "a4-path"
+                },
+                "name": "Regular Tutor"
+              }
+            }
+          },
+          "step_id": "c3000000-0000-4000-8000-000000000025",
+          "position": 0
+        }
+      },
+      "expected": null,
+      "value": {
+        "content": "Saves the reflection again.",
+        "status": "live"
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Help Center: Complete and Manage Session Reflections (editing a submitted reflection can replace a recording or add a file)",
+        "Storybook Sessions row action (proposed)"
+      ]
+    },
+    {
+      "key": "a4-rt-upload-ev",
+      "operation": "add_evidence",
+      "target": {
+        "table": "evidence",
+        "where": {
+          "service_id": "a0000000-0000-4000-8000-000000000001",
+          "cell_id": {
+            "ref": "a4-rt-upload"
+          },
+          "cell_key": {
+            "ref": "a4-rt-upload",
+            "field": "cell_key"
+          },
+          "title": "Flow map 16 Dec: Recording added after submitting, Help Center"
+        }
+      },
+      "expected": null,
+      "value": {
+        "kind": "doc",
+        "title": "Flow map 16 Dec: Recording added after submitting, Help Center",
+        "note": "Help Center, Complete and Manage Session Reflections: editing a submitted reflection can replace a recording or add a file."
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Help Center: Complete and Manage Session Reflections (editing a submitted reflection can replace a recording or add a file)",
+        "Storybook Sessions row action (proposed)"
+      ]
+    },
+    {
+      "key": "a10-path",
+      "operation": "create_path_at_status",
+      "target": {
+        "table": "paths",
+        "where": {
+          "scenario_id": "c3000000-0000-4000-8000-000000000001",
+          "name": "Session not recorded"
+        }
+      },
+      "expected": null,
+      "value": {
+        "kind": "exception",
+        "status": "proposed",
+        "summary": "Proposed: the tutor says in the reflection that they did not record the session and gives a reason."
+      },
+      "input": {
+        "lane_source_path_id": "c3000000-0000-4000-8000-000000000002"
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Storybook DidNotRecord (designed, no build card)"
+      ]
+    },
+    {
+      "key": "a10-trim",
+      "operation": "set_path_steps",
+      "target": {
+        "table": "paths",
+        "id": {
+          "ref": "a10-path"
+        },
+        "withSteps": true
+      },
+      "expected": {
+        "scenario_id": "c3000000-0000-4000-8000-000000000001",
+        "step_ids": [
+          "c3000000-0000-4000-8000-000000000020",
+          "c3000000-0000-4000-8000-000000000021",
+          "c3000000-0000-4000-8000-000000000022",
+          "c3000000-0000-4000-8000-000000000023",
+          "c3000000-0000-4000-8000-000000000024",
+          "c3000000-0000-4000-8000-000000000025"
+        ]
+      },
+      "value": {
+        "step_ids": [
+          "c3000000-0000-4000-8000-000000000020",
+          "c3000000-0000-4000-8000-000000000021",
+          "c3000000-0000-4000-8000-000000000025"
+        ]
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Storybook DidNotRecord (designed, no build card)"
+      ]
+    },
+    {
+      "key": "a10-rt",
+      "operation": "upsert_cell_at_status",
+      "target": {
+        "table": "cells",
+        "where": {
+          "path_id": {
+            "ref": "a10-path"
+          },
+          "lane_id": {
+            "lookup": {
+              "table": "lanes",
+              "where": {
+                "path_id": {
+                  "ref": "a10-path"
+                },
+                "name": "Regular Tutor"
+              }
+            }
+          },
+          "step_id": "c3000000-0000-4000-8000-000000000021",
+          "position": 0
+        }
+      },
+      "expected": null,
+      "value": {
+        "content": "Says they did not record the session and gives a reason.",
+        "status": "proposed"
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Storybook DidNotRecord (designed, no build card)"
+      ]
+    },
+    {
+      "key": "a10-rt-ev",
+      "operation": "add_evidence",
+      "target": {
+        "table": "evidence",
+        "where": {
+          "service_id": "a0000000-0000-4000-8000-000000000001",
+          "cell_id": {
+            "ref": "a10-rt"
+          },
+          "cell_key": {
+            "ref": "a10-rt",
+            "field": "cell_key"
+          },
+          "title": "Flow map 16 Dec: Session not recorded, Storybook"
+        }
+      },
+      "expected": null,
+      "value": {
+        "kind": "doc",
+        "title": "Flow map 16 Dec: Session not recorded, Storybook",
+        "note": "Storybook DidNotRecord story: designed in the redesign, no build card."
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Storybook DidNotRecord (designed, no build card)"
+      ]
+    },
+    {
+      "key": "a5-path",
+      "operation": "create_path_at_status",
+      "target": {
+        "table": "paths",
+        "where": {
+          "scenario_id": "a0000000-0000-4000-8000-000000000127",
+          "name": "Taken by someone else first"
+        }
+      },
+      "expected": null,
+      "value": {
+        "kind": "exception",
+        "status": "proposed",
+        "summary": "Proposed: another tutor takes the fill-in slot first. The tutor sees it is gone and picks another slot."
+      },
+      "input": {
+        "lane_source_path_id": "a0000000-0000-4000-8000-000000000807"
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Storybook TakenBySomeoneElse (designed, no build card)"
+      ]
+    },
+    {
+      "key": "a5-trim",
+      "operation": "set_path_steps",
+      "target": {
+        "table": "paths",
+        "id": {
+          "ref": "a5-path"
+        },
+        "withSteps": true
+      },
+      "expected": {
+        "scenario_id": "a0000000-0000-4000-8000-000000000127",
+        "step_ids": [
+          "a0000000-0000-4000-8000-000000000897",
+          "a0000000-0000-4000-8000-000000000898",
+          "a0000000-0000-4000-8000-000000000899",
+          "a0000000-0000-4000-8000-000000000900"
+        ]
+      },
+      "value": {
+        "step_ids": [
+          "a0000000-0000-4000-8000-000000000898",
+          "a0000000-0000-4000-8000-000000000899"
+        ]
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Storybook TakenBySomeoneElse (designed, no build card)"
+      ]
+    },
+    {
+      "key": "a5-rt",
+      "operation": "upsert_cell_at_status",
+      "target": {
+        "table": "cells",
+        "where": {
+          "path_id": {
+            "ref": "a5-path"
+          },
+          "lane_id": {
+            "lookup": {
+              "table": "lanes",
+              "where": {
+                "path_id": {
+                  "ref": "a5-path"
+                },
+                "name": "Regular Tutor"
+              }
+            }
+          },
+          "step_id": "a0000000-0000-4000-8000-000000000899",
+          "position": 0
+        }
+      },
+      "expected": null,
+      "value": {
+        "content": "Tries to take a slot someone else just took, sees it is gone and picks another.",
+        "status": "proposed"
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Storybook TakenBySomeoneElse (designed, no build card)"
+      ]
+    },
+    {
+      "key": "a5-rt-ev",
+      "operation": "add_evidence",
+      "target": {
+        "table": "evidence",
+        "where": {
+          "service_id": "a0000000-0000-4000-8000-000000000001",
+          "cell_id": {
+            "ref": "a5-rt"
+          },
+          "cell_key": {
+            "ref": "a5-rt",
+            "field": "cell_key"
+          },
+          "title": "Flow map 16 Dec: Taken by someone else first, Storybook"
+        }
+      },
+      "expected": null,
+      "value": {
+        "kind": "doc",
+        "title": "Flow map 16 Dec: Taken by someone else first, Storybook",
+        "note": "Storybook TakenBySomeoneElse story: designed in the redesign, no build card."
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Storybook TakenBySomeoneElse (designed, no build card)"
+      ]
+    },
+    {
+      "key": "a6-path",
+      "operation": "create_path_at_status",
+      "target": {
+        "table": "paths",
+        "where": {
+          "scenario_id": "a0000000-0000-4000-8000-000000000125",
+          "name": "Slot filled while deciding"
+        }
+      },
+      "expected": null,
+      "value": {
+        "kind": "exception",
+        "status": "proposed",
+        "summary": "Proposed: the slot fills while the tutor is deciding. They see it is full and pick another slot."
+      },
+      "input": {
+        "lane_source_path_id": "a0000000-0000-4000-8000-000000000805"
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Storybook SlotFilledWhileDeciding (designed, no build card)"
+      ]
+    },
+    {
+      "key": "a6-trim",
+      "operation": "set_path_steps",
+      "target": {
+        "table": "paths",
+        "id": {
+          "ref": "a6-path"
+        },
+        "withSteps": true
+      },
+      "expected": {
+        "scenario_id": "a0000000-0000-4000-8000-000000000125",
+        "step_ids": [
+          "a0000000-0000-4000-8000-000000000891",
+          "a0000000-0000-4000-8000-000000000892"
+        ]
+      },
+      "value": {
+        "step_ids": [
+          "a0000000-0000-4000-8000-000000000891"
+        ]
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Storybook SlotFilledWhileDeciding (designed, no build card)"
+      ]
+    },
+    {
+      "key": "a6-rt",
+      "operation": "upsert_cell_at_status",
+      "target": {
+        "table": "cells",
+        "where": {
+          "path_id": {
+            "ref": "a6-path"
+          },
+          "lane_id": {
+            "lookup": {
+              "table": "lanes",
+              "where": {
+                "path_id": {
+                  "ref": "a6-path"
+                },
+                "name": "Regular Tutor"
+              }
+            }
+          },
+          "step_id": "a0000000-0000-4000-8000-000000000891",
+          "position": 0
+        }
+      },
+      "expected": null,
+      "value": {
+        "content": "Sees the slot filled while deciding and picks another slot.",
+        "status": "proposed"
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Storybook SlotFilledWhileDeciding (designed, no build card)"
+      ]
+    },
+    {
+      "key": "a6-rt-ev",
+      "operation": "add_evidence",
+      "target": {
+        "table": "evidence",
+        "where": {
+          "service_id": "a0000000-0000-4000-8000-000000000001",
+          "cell_id": {
+            "ref": "a6-rt"
+          },
+          "cell_key": {
+            "ref": "a6-rt",
+            "field": "cell_key"
+          },
+          "title": "Flow map 16 Dec: Slot filled while deciding, Storybook"
+        }
+      },
+      "expected": null,
+      "value": {
+        "kind": "doc",
+        "title": "Flow map 16 Dec: Slot filled while deciding, Storybook",
+        "note": "Storybook SlotFilledWhileDeciding story: designed in the redesign, no build card."
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Storybook SlotFilledWhileDeciding (designed, no build card)"
+      ]
+    },
+    {
+      "key": "a8-path",
+      "operation": "create_path_at_status",
+      "target": {
+        "table": "paths",
+        "where": {
+          "scenario_id": "a0000000-0000-4000-8000-000000000202",
+          "name": "Lead reassigns a missing tutor's students"
+        }
+      },
+      "expected": null,
+      "value": {
+        "kind": "exception",
+        "status": "proposed",
+        "summary": "Proposed: a tutor has not joined, so the lead tutor moves their students to tutors who are present."
+      },
+      "input": {
+        "lane_source_path_id": "a0000000-0000-4000-8000-00000000080b"
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Help Center: When Tutors Join Late"
+      ]
+    },
+    {
+      "key": "a8-step",
+      "operation": "add_step",
+      "target": {
+        "table": "steps",
+        "where": {
+          "scenario_id": "a0000000-0000-4000-8000-000000000202",
+          "name": "Reassign students"
+        }
+      },
+      "expected": null,
+      "value": {
+        "name": "Reassign students",
+        "summary": "The lead tutor moves a missing tutor's students to tutors who are present."
+      },
+      "input": {
+        "path_id": {
+          "ref": "a8-path"
+        }
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Help Center: When Tutors Join Late"
+      ]
+    },
+    {
+      "key": "a8-trim",
+      "operation": "set_path_steps",
+      "target": {
+        "table": "paths",
+        "id": {
+          "ref": "a8-path"
+        },
+        "withSteps": true
+      },
+      "expected": {
+        "scenario_id": "a0000000-0000-4000-8000-000000000202",
+        "step_ids": [
+          "a0000000-0000-4000-8000-000000000960",
+          "a0000000-0000-4000-8000-000000000961",
+          "a0000000-0000-4000-8000-000000000962",
+          {
+            "ref": "a8-step"
+          }
+        ]
+      },
+      "value": {
+        "step_ids": [
+          "a0000000-0000-4000-8000-000000000960",
+          {
+            "ref": "a8-step"
+          }
+        ]
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Help Center: When Tutors Join Late"
+      ]
+    },
+    {
+      "key": "a8-lt",
+      "operation": "upsert_cell_at_status",
+      "target": {
+        "table": "cells",
+        "where": {
+          "path_id": {
+            "ref": "a8-path"
+          },
+          "lane_id": {
+            "lookup": {
+              "table": "lanes",
+              "where": {
+                "path_id": {
+                  "ref": "a8-path"
+                },
+                "name": "Lead Tutor"
+              }
+            }
+          },
+          "step_id": {
+            "ref": "a8-step"
+          },
+          "position": 0
+        }
+      },
+      "expected": null,
+      "value": {
+        "content": "Reassigns a missing tutor's students to tutors who are present.",
+        "status": "proposed"
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Help Center: When Tutors Join Late"
+      ]
+    },
+    {
+      "key": "a8-lt-ev",
+      "operation": "add_evidence",
+      "target": {
+        "table": "evidence",
+        "where": {
+          "service_id": "a0000000-0000-4000-8000-000000000001",
+          "cell_id": {
+            "ref": "a8-lt"
+          },
+          "cell_key": {
+            "ref": "a8-lt",
+            "field": "cell_key"
+          },
+          "title": "Flow map 16 Dec: Lead reassigns students, Help Center"
+        }
+      },
+      "expected": null,
+      "value": {
+        "kind": "doc",
+        "title": "Flow map 16 Dec: Lead reassigns students, Help Center",
+        "note": "Help Center, When Tutors Join Late."
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Help Center: When Tutors Join Late"
+      ]
+    },
+    {
+      "key": "a9-path",
+      "operation": "create_path_at_status",
+      "target": {
+        "table": "paths",
+        "where": {
+          "scenario_id": "a0000000-0000-4000-8000-000000000205",
+          "name": "Rematch requested"
+        }
+      },
+      "expected": null,
+      "value": {
+        "kind": "variant",
+        "status": "live",
+        "summary": "The tutor asks to rematch a student with another tutor, for example on a language mismatch. The request goes to the supervisor."
+      },
+      "input": {
+        "lane_source_path_id": "a0000000-0000-4000-8000-00000000080d"
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Clarity, PLUS web app, sessions that clicked the control, 16 Nov to 16 Dec 2026 (a ranking, not totals): 'Student-Tutor Matching' request 15",
+        "Help Center language-mismatch guidance"
+      ]
+    },
+    {
+      "key": "a9-step",
+      "operation": "add_step",
+      "target": {
+        "table": "steps",
+        "where": {
+          "scenario_id": "a0000000-0000-4000-8000-000000000205",
+          "name": "Request a rematch"
+        }
+      },
+      "expected": null,
+      "value": {
+        "name": "Request a rematch",
+        "summary": "The tutor asks the supervisor to pair the student with another tutor."
+      },
+      "input": {
+        "path_id": {
+          "ref": "a9-path"
+        }
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Clarity, PLUS web app, sessions that clicked the control, 16 Nov to 16 Dec 2026 (a ranking, not totals): 'Student-Tutor Matching' request 15",
+        "Help Center language-mismatch guidance"
+      ]
+    },
+    {
+      "key": "a9-trim",
+      "operation": "set_path_steps",
+      "target": {
+        "table": "paths",
+        "id": {
+          "ref": "a9-path"
+        },
+        "withSteps": true
+      },
+      "expected": {
+        "scenario_id": "a0000000-0000-4000-8000-000000000205",
+        "step_ids": [
+          "a0000000-0000-4000-8000-000000000975",
+          "a0000000-0000-4000-8000-000000000976",
+          "a0000000-0000-4000-8000-000000000977",
+          "a0000000-0000-4000-8000-000000000978",
+          "a0000000-0000-4000-8000-00000000097a",
+          "a0000000-0000-4000-8000-000000000979",
+          "a0000000-0000-4000-8000-000000000987",
+          {
+            "ref": "a9-step"
+          }
+        ]
+      },
+      "value": {
+        "step_ids": [
+          "a0000000-0000-4000-8000-000000000977",
+          {
+            "ref": "a9-step"
+          }
+        ]
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Clarity, PLUS web app, sessions that clicked the control, 16 Nov to 16 Dec 2026 (a ranking, not totals): 'Student-Tutor Matching' request 15",
+        "Help Center language-mismatch guidance"
+      ]
+    },
+    {
+      "key": "a9-rt",
+      "operation": "upsert_cell_at_status",
+      "target": {
+        "table": "cells",
+        "where": {
+          "path_id": {
+            "ref": "a9-path"
+          },
+          "lane_id": {
+            "lookup": {
+              "table": "lanes",
+              "where": {
+                "path_id": {
+                  "ref": "a9-path"
+                },
+                "name": "Regular Tutor"
+              }
+            }
+          },
+          "step_id": {
+            "ref": "a9-step"
+          },
+          "position": 0
+        }
+      },
+      "expected": null,
+      "value": {
+        "content": "Asks to rematch the student with another tutor, for example on a language mismatch.",
+        "status": "live"
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Clarity, PLUS web app, sessions that clicked the control, 16 Nov to 16 Dec 2026 (a ranking, not totals): 'Student-Tutor Matching' request 15",
+        "Help Center language-mismatch guidance"
+      ]
+    },
+    {
+      "key": "a9-sup",
+      "operation": "upsert_cell_at_status",
+      "target": {
+        "table": "cells",
+        "where": {
+          "path_id": {
+            "ref": "a9-path"
+          },
+          "lane_id": {
+            "lookup": {
+              "table": "lanes",
+              "where": {
+                "path_id": {
+                  "ref": "a9-path"
+                },
+                "name": "Support Actions"
+              }
+            }
+          },
+          "step_id": {
+            "ref": "a9-step"
+          },
+          "position": 0
+        }
+      },
+      "expected": null,
+      "value": {
+        "content": "Supervisor reviews the rematch request and pairs the student with another tutor.",
+        "status": "live"
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Clarity, PLUS web app, sessions that clicked the control, 16 Nov to 16 Dec 2026 (a ranking, not totals): 'Student-Tutor Matching' request 15",
+        "Help Center language-mismatch guidance"
+      ]
+    },
+    {
+      "key": "a9-rt-ev",
+      "operation": "add_evidence",
+      "target": {
+        "table": "evidence",
+        "where": {
+          "service_id": "a0000000-0000-4000-8000-000000000001",
+          "cell_id": {
+            "ref": "a9-rt"
+          },
+          "cell_key": {
+            "ref": "a9-rt",
+            "field": "cell_key"
+          },
+          "title": "Flow map 16 Dec: Rematch requested, Clarity"
+        }
+      },
+      "expected": null,
+      "value": {
+        "kind": "analytics",
+        "title": "Flow map 16 Dec: Rematch requested, Clarity",
+        "note": "Clarity, 16 Nov to 16 Dec 2026: 'Student-Tutor Matching' request in 15 sessions."
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Clarity, PLUS web app, sessions that clicked the control, 16 Nov to 16 Dec 2026 (a ranking, not totals): 'Student-Tutor Matching' request 15",
+        "Help Center language-mismatch guidance"
+      ]
+    },
+    {
+      "key": "c1-step",
+      "operation": "add_step",
+      "target": {
+        "table": "steps",
+        "where": {
+          "scenario_id": "a0000000-0000-4000-8000-000000000124",
+          "name": "Answer the survey"
+        }
+      },
+      "expected": null,
+      "value": {
+        "name": "Answer the survey",
+        "summary": "The tutor answers the end-of-lesson survey and confirms research participation."
+      },
+      "input": {
+        "path_id": "a0000000-0000-4000-8000-000000000802"
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Clarity, PLUS web app, sessions that clicked the control, 16 Nov to 16 Dec 2026 (a ranking, not totals): Lesson Submit Survey 36, Confirm Participation 7"
+      ]
+    },
+    {
+      "key": "c1-rt",
+      "operation": "upsert_cell_at_status",
+      "target": {
+        "table": "cells",
+        "where": {
+          "path_id": "a0000000-0000-4000-8000-000000000802",
+          "lane_id": "a0000000-0000-4000-8000-000000001241",
+          "step_id": {
+            "ref": "c1-step"
+          },
+          "position": 0
+        }
+      },
+      "expected": null,
+      "value": {
+        "content": "Answers the end-of-lesson survey and confirms research participation.",
+        "status": "live"
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Clarity, PLUS web app, sessions that clicked the control, 16 Nov to 16 Dec 2026 (a ranking, not totals): Lesson Submit Survey 36, Confirm Participation 7"
+      ]
+    },
+    {
+      "key": "c1-rt-ev",
+      "operation": "add_evidence",
+      "target": {
+        "table": "evidence",
+        "where": {
+          "service_id": "a0000000-0000-4000-8000-000000000001",
+          "cell_id": {
+            "ref": "c1-rt"
+          },
+          "cell_key": {
+            "ref": "c1-rt",
+            "field": "cell_key"
+          },
+          "title": "Flow map 16 Dec: Answer the survey, Clarity"
+        }
+      },
+      "expected": null,
+      "value": {
+        "kind": "analytics",
+        "title": "Flow map 16 Dec: Answer the survey, Clarity",
+        "note": "Clarity, 16 Nov to 16 Dec 2026: Lesson Submit Survey 36 sessions, Confirm Participation 7."
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Clarity, PLUS web app, sessions that clicked the control, 16 Nov to 16 Dec 2026 (a ranking, not totals): Lesson Submit Survey 36, Confirm Participation 7"
+      ]
+    },
+    {
+      "key": "c2-rt",
+      "operation": "insert_cell_at_position",
+      "target": {
+        "table": "cells",
+        "where": {
+          "path_id": "a0000000-0000-4000-8000-000000000800",
+          "lane_id": "a0000000-0000-4000-8000-000000000831",
+          "step_id": "a0000000-0000-4000-8000-000000000829",
+          "position": 1
+        }
+      },
+      "expected": null,
+      "value": {
+        "content": "Picks their program, PLUS Tutoring or FEV Tutor, on the login page before signing in.",
+        "status": "live"
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Clarity, PLUS web app, sessions that clicked the control, 16 Nov to 16 Dec 2026 (a ranking, not totals): /login PLUS Tutoring 4, FEV Tutor 3"
+      ]
+    },
+    {
+      "key": "c2-rt-ev",
+      "operation": "add_evidence",
+      "target": {
+        "table": "evidence",
+        "where": {
+          "service_id": "a0000000-0000-4000-8000-000000000001",
+          "cell_id": {
+            "ref": "c2-rt"
+          },
+          "cell_key": {
+            "ref": "c2-rt",
+            "field": "cell_key"
+          },
+          "title": "Flow map 16 Dec: login program picker, Clarity"
+        }
+      },
+      "expected": null,
+      "value": {
+        "kind": "analytics",
+        "title": "Flow map 16 Dec: login program picker, Clarity",
+        "note": "Clarity, 16 Nov to 16 Dec 2026, /login: PLUS Tutoring 4 sessions, FEV Tutor 3. The redesign drops the picker with no ruling yet."
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Clarity, PLUS web app, sessions that clicked the control, 16 Nov to 16 Dec 2026 (a ranking, not totals): /login PLUS Tutoring 4, FEV Tutor 3"
+      ]
+    },
+    {
+      "key": "c3-rt",
+      "operation": "insert_cell_at_position",
+      "target": {
+        "table": "cells",
+        "where": {
+          "path_id": "a0000000-0000-4000-8000-00000000080c",
+          "lane_id": "a0000000-0000-4000-8000-000000000851",
+          "step_id": "a0000000-0000-4000-8000-000000000984",
+          "position": 1
+        }
+      },
+      "expected": null,
+      "value": {
+        "content": "Writes private, auto-saved notes about the student.",
+        "status": "live"
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Clarity, PLUS web app, sessions that clicked the control, 16 Nov to 16 Dec 2026 (a ranking, not totals): Students: Save 107",
+        "Help Center note-taking article"
+      ]
+    },
+    {
+      "key": "c3-rt-ev",
+      "operation": "add_evidence",
+      "target": {
+        "table": "evidence",
+        "where": {
+          "service_id": "a0000000-0000-4000-8000-000000000001",
+          "cell_id": {
+            "ref": "c3-rt"
+          },
+          "cell_key": {
+            "ref": "c3-rt",
+            "field": "cell_key"
+          },
+          "title": "Flow map 16 Dec: tutor notes, Clarity"
+        }
+      },
+      "expected": null,
+      "value": {
+        "kind": "analytics",
+        "title": "Flow map 16 Dec: tutor notes, Clarity",
+        "note": "Clarity, 16 Nov to 16 Dec 2026: Students: Save 107 sessions."
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Clarity, PLUS web app, sessions that clicked the control, 16 Nov to 16 Dec 2026 (a ranking, not totals): Students: Save 107",
+        "Help Center note-taking article"
+      ]
+    },
+    {
+      "key": "c4-fill",
+      "operation": "insert_cell_at_position",
+      "target": {
+        "table": "cells",
+        "where": {
+          "path_id": "a0000000-0000-4000-8000-000000000807",
+          "lane_id": "a0000000-0000-4000-8000-000000000906",
+          "step_id": "a0000000-0000-4000-8000-000000000897",
+          "position": 1
+        }
+      },
+      "expected": null,
+      "value": {
+        "content": "Inbox",
+        "status": "proposed"
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Storybook Inbox (designed, no build card); Bill 16 Dec: Inbox cells on existing paths"
+      ]
+    },
+    {
+      "key": "c4-co12",
+      "operation": "insert_cell_at_position",
+      "target": {
+        "table": "cells",
+        "where": {
+          "path_id": "a0000000-0000-4000-8000-000000000808",
+          "lane_id": "a0000000-0000-4000-8000-000000000974",
+          "step_id": "a0000000-0000-4000-8000-000000000945",
+          "position": 2
+        }
+      },
+      "expected": null,
+      "value": {
+        "content": "Inbox",
+        "status": "proposed"
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Storybook Inbox (designed, no build card); Bill 16 Dec: Inbox cells on existing paths"
+      ]
+    },
+    {
+      "key": "c4-co-late",
+      "operation": "insert_cell_at_position",
+      "target": {
+        "table": "cells",
+        "where": {
+          "path_id": "b0000000-0000-4000-8000-000000000809",
+          "lane_id": "b0000000-0000-4000-8000-000000001074",
+          "step_id": "a0000000-0000-4000-8000-000000000945",
+          "position": 2
+        }
+      },
+      "expected": null,
+      "value": {
+        "content": "Inbox",
+        "status": "proposed"
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Storybook Inbox (designed, no build card); Bill 16 Dec: Inbox cells on existing paths"
+      ]
+    },
+    {
+      "key": "c4-coach",
+      "operation": "upsert_cell_at_status",
+      "target": {
+        "table": "cells",
+        "where": {
+          "path_id": "c2000000-0000-4000-8000-000000000002",
+          "lane_id": "c2000000-0000-4000-8000-000000000012",
+          "step_id": "c2000000-0000-4000-8000-000000000026",
+          "position": 0
+        }
+      },
+      "expected": null,
+      "value": {
+        "content": "Inbox",
+        "status": "proposed",
+        "summary": "Proposed: the coaching notice after a reflection lands in the tutor's Inbox."
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Storybook Inbox (designed, no build card); Bill 16 Dec: Inbox cells on existing paths"
+      ]
+    },
+    {
+      "key": "c5-claim-ev",
+      "operation": "add_evidence",
+      "target": {
+        "table": "evidence",
+        "where": {
+          "service_id": "a0000000-0000-4000-8000-000000000001",
+          "cell_id": "c2000000-0000-4000-8000-000000000037",
+          "cell_key": "plus-application/post-session-growth-loop/happy-path/tutor/claim-certification-badge",
+          "title": "Flow map 16 Dec: claim certificate, Clarity"
+        }
+      },
+      "expected": null,
+      "value": {
+        "kind": "analytics",
+        "title": "Flow map 16 Dec: claim certificate, Clarity",
+        "note": "Clarity, 16 Nov to 16 Dec 2026: Claim My Badge 6 sessions (Lesson page)."
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Clarity, PLUS web app, sessions that clicked the control, 16 Nov to 16 Dec 2026 (a ranking, not totals): Lesson Claim My Badge 6, Home View My Badge 3"
+      ]
+    },
+    {
+      "key": "c5-share-ev",
+      "operation": "add_evidence",
+      "target": {
+        "table": "evidence",
+        "where": {
+          "service_id": "a0000000-0000-4000-8000-000000000001",
+          "cell_id": "c2000000-0000-4000-8000-000000000039",
+          "cell_key": "plus-application/post-session-growth-loop/happy-path/tutor/share-badge",
+          "title": "Flow map 16 Dec: view certificate, Clarity"
+        }
+      },
+      "expected": null,
+      "value": {
+        "kind": "analytics",
+        "title": "Flow map 16 Dec: view certificate, Clarity",
+        "note": "Clarity, 16 Nov to 16 Dec 2026: View My Badge 3 sessions (Home)."
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Clarity, PLUS web app, sessions that clicked the control, 16 Nov to 16 Dec 2026 (a ranking, not totals): Lesson Claim My Badge 6, Home View My Badge 3"
+      ]
+    },
+    {
+      "key": "e-sdnh",
+      "operation": "add_evidence",
+      "target": {
+        "table": "evidence",
+        "where": {
+          "service_id": "a0000000-0000-4000-8000-000000000001",
+          "cell_id": "f346050e-fcac-4cfa-be73-90c075b6f665",
+          "cell_key": "f346050e-fcac-4cfa-be73-90c075b6f665",
+          "title": "Flow map 16 Dec: Clarity: Session did not happen"
+        }
+      },
+      "expected": null,
+      "value": {
+        "kind": "analytics",
+        "title": "Flow map 16 Dec: Clarity: Session did not happen",
+        "note": "Clarity, 16 Nov to 16 Dec 2026: 'Session did not happen' in 37 sessions."
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Clarity, 16 Nov to 16 Dec 2026: 'Session did not happen' in 37 sessions."
+      ]
+    },
+    {
+      "key": "e-addstu",
+      "operation": "add_evidence",
+      "target": {
+        "table": "evidence",
+        "where": {
+          "service_id": "a0000000-0000-4000-8000-000000000001",
+          "cell_id": "212bffa9-fb98-4dc7-b55b-9370c7648667",
+          "cell_key": "plus-tutoring/roster-changes/lead-adds-a-student-seen-in-zoom/lead-tutor/add-in-session",
+          "title": "Flow map 16 Dec: Clarity: Add Student"
+        }
+      },
+      "expected": null,
+      "value": {
+        "kind": "analytics",
+        "title": "Flow map 16 Dec: Clarity: Add Student",
+        "note": "Clarity, 16 Nov to 16 Dec 2026: Add Student in 11 sessions."
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Clarity, 16 Nov to 16 Dec 2026: Add Student in 11 sessions."
+      ]
+    },
+    {
+      "key": "e-calloff",
+      "operation": "add_evidence",
+      "target": {
+        "table": "evidence",
+        "where": {
+          "service_id": "a0000000-0000-4000-8000-000000000001",
+          "cell_id": "a0000000-0000-4000-8000-000000170203",
+          "cell_key": "plus-application/call-off-request/happy-path/regular-tutor/early-call-off",
+          "title": "Flow map 16 Dec: Clarity: Request Call-Off"
+        }
+      },
+      "expected": null,
+      "value": {
+        "kind": "analytics",
+        "title": "Flow map 16 Dec: Clarity: Request Call-Off",
+        "note": "Clarity, 16 Nov to 16 Dec 2026: Request Call-Off 40 sessions, Select a reason 40, Submit Request 39."
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Clarity, 16 Nov to 16 Dec 2026: Request Call-Off 40 sessions, Select a reason 40, Submit Request 39."
+      ]
+    },
+    {
+      "key": "e-fillin",
+      "operation": "add_evidence",
+      "target": {
+        "table": "evidence",
+        "where": {
+          "service_id": "a0000000-0000-4000-8000-000000000001",
+          "cell_id": "a0000000-0000-4000-8000-000000150303",
+          "cell_key": "plus-application/fill-in-request/happy-path/regular-tutor/tutor-response",
+          "title": "Flow map 16 Dec: Clarity: Fill In"
+        }
+      },
+      "expected": null,
+      "value": {
+        "kind": "analytics",
+        "title": "Flow map 16 Dec: Clarity: Fill In",
+        "note": "Clarity, 16 Nov to 16 Dec 2026: Fill In 89 sessions, Sign Up for Fill-In Session 55."
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Clarity, 16 Nov to 16 Dec 2026: Fill In 89 sessions, Sign Up for Fill-In Session 55."
+      ]
+    },
+    {
+      "key": "e-reqtutors",
+      "operation": "add_evidence",
+      "target": {
+        "table": "evidence",
+        "where": {
+          "service_id": "a0000000-0000-4000-8000-000000000001",
+          "cell_id": "836e2c08-9c93-42fa-8e7f-25ce0967f348",
+          "cell_key": "plus-tutoring/fill-in-request/requested-mid-session/lead-tutor/session-enters-fill-in-pool",
+          "title": "Flow map 16 Dec: Clarity: Request tutors"
+        }
+      },
+      "expected": null,
+      "value": {
+        "kind": "analytics",
+        "title": "Flow map 16 Dec: Clarity: Request tutors",
+        "note": "Clarity, 16 Nov to 16 Dec 2026: Request tutors 7 sessions."
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Clarity, 16 Nov to 16 Dec 2026: Request tutors 7 sessions."
+      ]
+    },
+    {
+      "key": "e-signup",
+      "operation": "add_evidence",
+      "target": {
+        "table": "evidence",
+        "where": {
+          "service_id": "a0000000-0000-4000-8000-000000000001",
+          "cell_id": "a0000000-0000-4000-8000-000000130103",
+          "cell_key": "plus-application/session-sign-up/happy-path/regular-tutor/sign-up",
+          "title": "Flow map 16 Dec: Clarity: Confirm sign-up"
+        }
+      },
+      "expected": null,
+      "value": {
+        "kind": "analytics",
+        "title": "Flow map 16 Dec: Clarity: Confirm sign-up",
+        "note": "Clarity, 16 Nov to 16 Dec 2026: Confirm sign-up 76 sessions, Sign Up for Recurring Shift 19."
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Clarity, 16 Nov to 16 Dec 2026: Confirm sign-up 76 sessions, Sign Up for Recurring Shift 19."
+      ]
+    },
+    {
+      "key": "e-sched",
+      "operation": "add_evidence",
+      "target": {
+        "table": "evidence",
+        "where": {
+          "service_id": "a0000000-0000-4000-8000-000000000001",
+          "cell_id": "a0000000-0000-4000-8000-000000140203",
+          "cell_key": "plus-application/standard-scheduling/happy-path/regular-tutor/receive-schedule",
+          "title": "Flow map 16 Dec: Clarity: Your Sessions"
+        }
+      },
+      "expected": null,
+      "value": {
+        "kind": "analytics",
+        "title": "Flow map 16 Dec: Clarity: Your Sessions",
+        "note": "Clarity, 16 Nov to 16 Dec 2026: Your Sessions 485 sessions, Details 223."
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Clarity, 16 Nov to 16 Dec 2026: Your Sessions 485 sessions, Details 223."
+      ]
+    },
+    {
+      "key": "e-attend",
+      "operation": "add_evidence",
+      "target": {
+        "table": "evidence",
+        "where": {
+          "service_id": "a0000000-0000-4000-8000-000000000001",
+          "cell_id": "6b670af9-e7ef-449c-8d05-47c60d3b15cb",
+          "cell_key": "plus-tutoring/student-just-joined/full-room-on-time/lead-tutor/students-join--6b670af9-e7ef-449c-8d05-47c60d3b15cb",
+          "title": "Flow map 16 Dec: Clarity: attendance"
+        }
+      },
+      "expected": null,
+      "value": {
+        "kind": "analytics",
+        "title": "Flow map 16 Dec: Clarity: attendance",
+        "note": "Clarity, 16 Nov to 16 Dec 2026: attendance Select 242 sessions, Joined 207, Did not join 173."
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Clarity, 16 Nov to 16 Dec 2026: attendance Select 242 sessions, Joined 207, Did not join 173."
+      ]
+    },
+    {
+      "key": "e-assign",
+      "operation": "add_evidence",
+      "target": {
+        "table": "evidence",
+        "where": {
+          "service_id": "a0000000-0000-4000-8000-000000000001",
+          "cell_id": "a0000000-0000-4000-8000-000000180402",
+          "cell_key": "plus-application/before-students-join/happy-path/lead-tutor/prepare-breakout-rooms",
+          "title": "Flow map 16 Dec: Clarity: Assignment"
+        }
+      },
+      "expected": null,
+      "value": {
+        "kind": "analytics",
+        "title": "Flow map 16 Dec: Clarity: Assignment",
+        "note": "Clarity, 16 Nov to 16 Dec 2026: Assignment 49 sessions, Manage session 46, Looks good 45."
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Clarity, 16 Nov to 16 Dec 2026: Assignment 49 sessions, Manage session 46, Looks good 45."
+      ]
+    },
+    {
+      "key": "e-updgoals",
+      "operation": "add_evidence",
+      "target": {
+        "table": "evidence",
+        "where": {
+          "service_id": "a0000000-0000-4000-8000-000000000001",
+          "cell_id": "a0000000-0000-4000-8000-000000d00303",
+          "cell_key": "plus-application/goal-setting/update-goals-edge-case/regular-tutor/click-on-update-goals-cta-in-the-action-column",
+          "title": "Flow map 16 Dec: Clarity: Update goals"
+        }
+      },
+      "expected": null,
+      "value": {
+        "kind": "analytics",
+        "title": "Flow map 16 Dec: Clarity: Update goals",
+        "note": "Clarity, 16 Nov to 16 Dec 2026: Update goals 123 sessions, Start goal update 111."
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Clarity, 16 Nov to 16 Dec 2026: Update goals 123 sessions, Start goal update 111."
+      ]
+    },
+    {
+      "key": "e-slack",
+      "operation": "add_evidence",
+      "target": {
+        "table": "evidence",
+        "where": {
+          "service_id": "a0000000-0000-4000-8000-000000000001",
+          "cell_id": "b3000000-0000-4000-8000-000000000037",
+          "cell_key": "b3000000-0000-4000-8000-000000000037",
+          "title": "Flow map 16 Dec: Clarity: Send to Slack"
+        }
+      },
+      "expected": null,
+      "value": {
+        "kind": "analytics",
+        "title": "Flow map 16 Dec: Clarity: Send to Slack",
+        "note": "Clarity, 16 Nov to 16 Dec 2026: Send to Slack 8 sessions."
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Clarity, 16 Nov to 16 Dec 2026: Send to Slack 8 sessions."
+      ]
+    },
+    {
+      "key": "e-reflect",
+      "operation": "add_evidence",
+      "target": {
+        "table": "evidence",
+        "where": {
+          "service_id": "a0000000-0000-4000-8000-000000000001",
+          "cell_id": "c3000000-0000-4000-8000-000000000151",
+          "cell_key": "c3000000-0000-4000-8000-000000000151",
+          "title": "Flow map 16 Dec: Clarity: reflection Submit"
+        }
+      },
+      "expected": null,
+      "value": {
+        "kind": "analytics",
+        "title": "Flow map 16 Dec: Clarity: reflection Submit",
+        "note": "Clarity, 16 Nov to 16 Dec 2026: Submit 222 sessions, Choose Files 54, Save & Exit 21."
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Clarity, 16 Nov to 16 Dec 2026: Submit 222 sessions, Choose Files 54, Save & Exit 21."
+      ]
+    },
+    {
+      "key": "e-contedit",
+      "operation": "add_evidence",
+      "target": {
+        "table": "evidence",
+        "where": {
+          "service_id": "a0000000-0000-4000-8000-000000000001",
+          "cell_id": "337a1c83-7283-4976-8dc3-5c132e446196",
+          "cell_key": "plus-tutoring/session-reflection/edits-a-submitted-reflection/regular-tutor/open-the-form",
+          "title": "Flow map 16 Dec: Clarity: Continue Editing"
+        }
+      },
+      "expected": null,
+      "value": {
+        "kind": "analytics",
+        "title": "Flow map 16 Dec: Clarity: Continue Editing",
+        "note": "Clarity, 16 Nov to 16 Dec 2026: Continue Editing 8 sessions."
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Clarity, 16 Nov to 16 Dec 2026: Continue Editing 8 sessions."
+      ]
+    },
+    {
+      "key": "e-lesson",
+      "operation": "add_evidence",
+      "target": {
+        "table": "evidence",
+        "where": {
+          "service_id": "a0000000-0000-4000-8000-000000000001",
+          "cell_id": "a0000000-0000-4000-8000-000000120203",
+          "cell_key": "plus-application/lesson-modules/happy-path/regular-tutor/work-through-questions",
+          "title": "Flow map 16 Dec: Clarity: lesson Next"
+        }
+      },
+      "expected": null,
+      "value": {
+        "kind": "analytics",
+        "title": "Flow map 16 Dec: Clarity: lesson Next",
+        "note": "Clarity, 16 Nov to 16 Dec 2026: Next 48 sessions, Submit Answers 36, Feedback Helpful 19."
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Clarity, 16 Nov to 16 Dec 2026: Next 48 sessions, Submit Answers 36, Feedback Helpful 19."
+      ]
+    },
+    {
+      "key": "e-onbmod",
+      "operation": "add_evidence",
+      "target": {
+        "table": "evidence",
+        "where": {
+          "service_id": "a0000000-0000-4000-8000-000000000001",
+          "cell_id": "a0000000-0000-4000-8000-000000110103",
+          "cell_key": "plus-application/onboarding-modules/happy-path/regular-tutor/module-opening",
+          "title": "Flow map 16 Dec: Clarity: Open onboarding module"
+        }
+      },
+      "expected": null,
+      "value": {
+        "kind": "analytics",
+        "title": "Flow map 16 Dec: Clarity: Open onboarding module",
+        "note": "Clarity, 16 Nov to 16 Dec 2026: Open onboarding module 15 sessions, Submit 15."
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Clarity, 16 Nov to 16 Dec 2026: Open onboarding module 15 sessions, Submit 15."
+      ]
+    },
+    {
+      "key": "e-profile",
+      "operation": "add_evidence",
+      "target": {
+        "table": "evidence",
+        "where": {
+          "service_id": "a0000000-0000-4000-8000-000000000001",
+          "cell_id": "a6d81c59-8e8c-4a9f-af65-2c78c3243819",
+          "cell_key": "a6d81c59-8e8c-4a9f-af65-2c78c3243819",
+          "title": "Flow map 16 Dec: Clarity: Save and update"
+        }
+      },
+      "expected": null,
+      "value": {
+        "kind": "analytics",
+        "title": "Flow map 16 Dec: Clarity: Save and update",
+        "note": "Clarity, 16 Nov to 16 Dec 2026: Save and update 11 sessions, Select University 9."
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Clarity, 16 Nov to 16 Dec 2026: Save and update 11 sessions, Select University 9."
+      ]
+    },
+    {
+      "key": "d-breakout",
+      "operation": "add_evidence",
+      "target": {
+        "table": "evidence",
+        "where": {
+          "service_id": "a0000000-0000-4000-8000-000000000001",
+          "cell_id": "a0000000-0000-4000-8000-000000180402",
+          "cell_key": "plus-application/before-students-join/happy-path/lead-tutor/prepare-breakout-rooms",
+          "title": "Flow map 16 Dec: Help Center: Move Students into Breakout Rooms; Reassign Tutor-Student Pairings During a Session"
+        }
+      },
+      "expected": null,
+      "value": {
+        "kind": "doc",
+        "title": "Flow map 16 Dec: Help Center: Move Students into Breakout Rooms; Reassign Tutor-Student Pairings During a Session",
+        "note": "Help Center: Move Students into Breakout Rooms; Reassign Tutor-Student Pairings During a Session."
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Help Center: Move Students into Breakout Rooms; Reassign Tutor-Student Pairings During a Session"
+      ]
+    },
+    {
+      "key": "d-notenough",
+      "operation": "add_evidence",
+      "target": {
+        "table": "evidence",
+        "where": {
+          "service_id": "a0000000-0000-4000-8000-000000000001",
+          "cell_id": "836e2c08-9c93-42fa-8e7f-25ce0967f348",
+          "cell_key": "plus-tutoring/fill-in-request/requested-mid-session/lead-tutor/session-enters-fill-in-pool",
+          "title": "Flow map 16 Dec: Help Center: When There Are Not Enough Tutors"
+        }
+      },
+      "expected": null,
+      "value": {
+        "kind": "doc",
+        "title": "Flow map 16 Dec: Help Center: When There Are Not Enough Tutors",
+        "note": "Help Center: When There Are Not Enough Tutors."
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Help Center: When There Are Not Enough Tutors"
+      ]
+    },
+    {
+      "key": "d-reflect",
+      "operation": "add_evidence",
+      "target": {
+        "table": "evidence",
+        "where": {
+          "service_id": "a0000000-0000-4000-8000-000000000001",
+          "cell_id": "c3000000-0000-4000-8000-000000000101",
+          "cell_key": "c3000000-0000-4000-8000-000000000101",
+          "title": "Flow map 16 Dec: Help Center: Complete and Manage Session Reflections"
+        }
+      },
+      "expected": null,
+      "value": {
+        "kind": "doc",
+        "title": "Flow map 16 Dec: Help Center: Complete and Manage Session Reflections",
+        "note": "Help Center: Complete and Manage Session Reflections."
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Help Center: Complete and Manage Session Reflections"
+      ]
+    },
+    {
+      "key": "d-profile",
+      "operation": "add_evidence",
+      "target": {
+        "table": "evidence",
+        "where": {
+          "service_id": "a0000000-0000-4000-8000-000000000001",
+          "cell_id": "a6d81c59-8e8c-4a9f-af65-2c78c3243819",
+          "cell_key": "a6d81c59-8e8c-4a9f-af65-2c78c3243819",
+          "title": "Flow map 16 Dec: Help Center: Complete Your Tutor Profile"
+        }
+      },
+      "expected": null,
+      "value": {
+        "kind": "doc",
+        "title": "Flow map 16 Dec: Help Center: Complete Your Tutor Profile",
+        "note": "Help Center: Complete Your Tutor Profile."
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Help Center: Complete Your Tutor Profile"
+      ]
+    },
+    {
+      "key": "d-training",
+      "operation": "add_evidence",
+      "target": {
+        "table": "evidence",
+        "where": {
+          "service_id": "a0000000-0000-4000-8000-000000000001",
+          "cell_id": "a0000000-0000-4000-8000-000000110703",
+          "cell_key": "plus-application/onboarding-modules/happy-path/regular-tutor/module-completion",
+          "title": "Flow map 16 Dec: Help Center: Complete Training"
+        }
+      },
+      "expected": null,
+      "value": {
+        "kind": "doc",
+        "title": "Flow map 16 Dec: Help Center: Complete Training",
+        "note": "Help Center: Complete Training."
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Help Center: Complete Training"
+      ]
+    },
+    {
+      "key": "d-goalwrong",
+      "operation": "add_evidence",
+      "target": {
+        "table": "evidence",
+        "where": {
+          "service_id": "a0000000-0000-4000-8000-000000000001",
+          "cell_id": "901fd493-a529-4458-80b7-f20384e76346",
+          "cell_key": "plus-tutoring/goal-setting/goal-data-looks-wrong/regular-tutor/review-goals-that-were-set-with-student",
+          "title": "Flow map 16 Dec: Module 9: Goal-Setting Practices, Scenario C (report via the bug channel)"
+        }
+      },
+      "expected": null,
+      "value": {
+        "kind": "doc",
+        "title": "Flow map 16 Dec: Module 9: Goal-Setting Practices, Scenario C (report via the bug channel)",
+        "note": "Module 9: Goal-Setting Practices, Scenario C (report via the bug channel)."
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Module 9: Goal-Setting Practices, Scenario C (report via the bug channel)"
+      ]
+    },
+    {
+      "key": "d-noprior",
+      "operation": "add_evidence",
+      "target": {
+        "table": "evidence",
+        "where": {
+          "service_id": "a0000000-0000-4000-8000-000000000001",
+          "cell_id": "a0000000-0000-4000-8000-0000001f0403",
+          "cell_key": "plus-application/goal-setting/set-goals/regular-tutor/explain-to-student-what-goal-setting-is",
+          "title": "Flow map 16 Dec: Module 9: Goal-Setting Practices (first conversation after attendance)"
+        }
+      },
+      "expected": null,
+      "value": {
+        "kind": "doc",
+        "title": "Flow map 16 Dec: Module 9: Goal-Setting Practices (first conversation after attendance)",
+        "note": "Module 9: Goal-Setting Practices (first conversation after attendance)."
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Module 9: Goal-Setting Practices (first conversation after attendance)"
+      ]
+    },
+    {
+      "key": "d-m11assign",
+      "operation": "add_evidence",
+      "target": {
+        "table": "evidence",
+        "where": {
+          "service_id": "a0000000-0000-4000-8000-000000000001",
+          "cell_id": "a0000000-0000-4000-8000-000000180402",
+          "cell_key": "plus-application/before-students-join/happy-path/lead-tutor/prepare-breakout-rooms",
+          "title": "Flow map 16 Dec: Module 11: Tutoring Session Responsibilities: Lead Tutors (run the assignment tool in Manage session)"
+        }
+      },
+      "expected": null,
+      "value": {
+        "kind": "doc",
+        "title": "Flow map 16 Dec: Module 11: Tutoring Session Responsibilities: Lead Tutors (run the assignment tool in Manage session)",
+        "note": "Module 11: Tutoring Session Responsibilities: Lead Tutors (run the assignment tool in Manage session)."
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Module 11: Tutoring Session Responsibilities: Lead Tutors (run the assignment tool in Manage session)"
+      ]
+    },
+    {
+      "key": "d-wrapup",
+      "operation": "add_evidence",
+      "target": {
+        "table": "evidence",
+        "where": {
+          "service_id": "a0000000-0000-4000-8000-000000000001",
+          "cell_id": "a0000000-0000-4000-8000-0000001c0403",
+          "cell_key": "plus-application/wrap-up/happy-path/regular-tutor/complete-wrap-up",
+          "title": "Flow map 16 Dec: Module 4 and Module 11, After a Session (debrief, reflection, recording)"
+        }
+      },
+      "expected": null,
+      "value": {
+        "kind": "doc",
+        "title": "Flow map 16 Dec: Module 4 and Module 11, After a Session (debrief, reflection, recording)",
+        "note": "Module 4 and Module 11, After a Session (debrief, reflection, recording)."
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Module 4 and Module 11, After a Session (debrief, reflection, recording)"
+      ]
+    },
+    {
+      "key": "d-fillin",
+      "operation": "add_evidence",
+      "target": {
+        "table": "evidence",
+        "where": {
+          "service_id": "a0000000-0000-4000-8000-000000000001",
+          "cell_id": "a0000000-0000-4000-8000-000000150203",
+          "cell_key": "plus-application/fill-in-request/happy-path/regular-tutor/send-request",
+          "title": "Flow map 16 Dec: Help Center: Manage Your Tutoring Schedule (Fill-In tab); Module 8: Day-to-Day Protocols"
+        }
+      },
+      "expected": null,
+      "value": {
+        "kind": "doc",
+        "title": "Flow map 16 Dec: Help Center: Manage Your Tutoring Schedule (Fill-In tab); Module 8: Day-to-Day Protocols",
+        "note": "Help Center: Manage Your Tutoring Schedule (Fill-In tab); Module 8: Day-to-Day Protocols."
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Help Center: Manage Your Tutoring Schedule (Fill-In tab); Module 8: Day-to-Day Protocols"
+      ]
+    },
+    {
+      "key": "d-hours",
+      "operation": "add_evidence",
+      "target": {
+        "table": "evidence",
+        "where": {
+          "service_id": "a0000000-0000-4000-8000-000000000001",
+          "cell_id": "a0000000-0000-4000-8000-0000001e0103",
+          "cell_key": "plus-application/reporting-hours/happy-path/regular-tutor/report-hours",
+          "title": "Flow map 16 Dec: Module 8: Day-to-Day Protocols, Logging Hours"
+        }
+      },
+      "expected": null,
+      "value": {
+        "kind": "doc",
+        "title": "Flow map 16 Dec: Module 8: Day-to-Day Protocols, Logging Hours",
+        "note": "Module 8: Day-to-Day Protocols, Logging Hours."
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Module 8: Day-to-Day Protocols, Logging Hours"
+      ]
+    },
+    {
+      "key": "d-m10",
+      "operation": "add_evidence",
+      "target": {
+        "table": "evidence",
+        "where": {
+          "service_id": "a0000000-0000-4000-8000-000000000001",
+          "cell_id": "a0000000-0000-4000-8000-0000001d0103",
+          "cell_key": "plus-application/reporting-an-issue/happy-path/regular-tutor/reach-out",
+          "title": "Flow map 16 Dec: Module 10: Handling Difficult Situations"
+        }
+      },
+      "expected": null,
+      "value": {
+        "kind": "doc",
+        "title": "Flow map 16 Dec: Module 10: Handling Difficult Situations",
+        "note": "Module 10: Handling Difficult Situations."
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Module 10: Handling Difficult Situations"
+      ]
+    },
+    {
+      "key": "f1-path",
+      "operation": "create_path_at_status",
+      "target": {
+        "table": "paths",
+        "where": {
+          "scenario_id": "a0000000-0000-4000-8000-000000000124",
+          "name": "Required before sign-up"
+        }
+      },
+      "expected": null,
+      "value": {
+        "kind": "variant",
+        "status": "proposed",
+        "summary": "Proposed: the lessons a tutor must finish before signing up for sessions. Sign-up opens once required lessons and onboarding are both done."
+      },
+      "input": {
+        "lane_source_path_id": "a0000000-0000-4000-8000-000000000802"
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Help Center: Complete Training (lessons and onboarding must both be done before sign-up)"
+      ]
+    },
+    {
+      "key": "f1-rt-open",
+      "operation": "upsert_cell_at_status",
+      "target": {
+        "table": "cells",
+        "where": {
+          "path_id": {
+            "ref": "f1-path"
+          },
+          "lane_id": {
+            "lookup": {
+              "table": "lanes",
+              "where": {
+                "path_id": {
+                  "ref": "f1-path"
+                },
+                "name": "Regular Tutor"
+              }
+            }
+          },
+          "step_id": "a0000000-0000-4000-8000-000000000861",
+          "position": 0
+        }
+      },
+      "expected": null,
+      "value": {
+        "content": "Opens a lesson the program requires before session sign-up.",
+        "status": "proposed"
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Help Center: Complete Training (lessons and onboarding must both be done before sign-up)"
+      ]
+    },
+    {
+      "key": "f1-rt-finish",
+      "operation": "upsert_cell_at_status",
+      "target": {
+        "table": "cells",
+        "where": {
+          "path_id": {
+            "ref": "f1-path"
+          },
+          "lane_id": {
+            "lookup": {
+              "table": "lanes",
+              "where": {
+                "path_id": {
+                  "ref": "f1-path"
+                },
+                "name": "Regular Tutor"
+              }
+            }
+          },
+          "step_id": "a0000000-0000-4000-8000-000000000863",
+          "position": 0
+        }
+      },
+      "expected": null,
+      "value": {
+        "content": "Finishes every required lesson; sign-up opens once onboarding is also done.",
+        "status": "proposed"
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Help Center: Complete Training (lessons and onboarding must both be done before sign-up)"
+      ]
+    },
+    {
+      "key": "f1-ev",
+      "operation": "add_evidence",
+      "target": {
+        "table": "evidence",
+        "where": {
+          "service_id": "a0000000-0000-4000-8000-000000000001",
+          "cell_id": {
+            "ref": "f1-rt-finish"
+          },
+          "cell_key": {
+            "ref": "f1-rt-finish",
+            "field": "cell_key"
+          },
+          "title": "Flow map 16 Dec: Required before sign-up, Help Center"
+        }
+      },
+      "expected": null,
+      "value": {
+        "kind": "doc",
+        "title": "Flow map 16 Dec: Required before sign-up, Help Center",
+        "note": "Help Center, Complete Training: lessons and onboarding must both be done before sign-up."
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Help Center: Complete Training (lessons and onboarding must both be done before sign-up)"
+      ]
+    },
+    {
+      "key": "f2-scen",
+      "operation": "create_scenario",
+      "target": {
+        "table": "scenarios",
+        "where": {
+          "phase_id": "a0000000-0000-4000-8000-000000000105",
+          "name": "Continued learning"
+        }
+      },
+      "expected": null,
+      "value": {
+        "name": "Continued learning",
+        "layout": "stacked",
+        "summary": "After onboarding, tutors keep learning: lessons a supervisor assigns later or the tutor picks, and session clips to watch or suggest."
+      },
+      "input": {
+        "lane_source_path_id": "a0000000-0000-4000-8000-000000000802",
+        "step_count": 1,
+        "path_name": "Takes an assigned or chosen lesson"
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Bill 16 Dec: 'Yes, apply split' (lessons assigned later or chosen freely, plus clips, move to Post-session)"
+      ]
+    },
+    {
+      "key": "f2-finish",
+      "operation": "add_step",
+      "target": {
+        "table": "steps",
+        "where": {
+          "scenario_id": {
+            "ref": "f2-scen"
+          },
+          "name": "Finish the lesson"
+        }
+      },
+      "expected": null,
+      "value": {
+        "name": "Finish the lesson",
+        "summary": "The tutor finishes the lesson and reads feedback on their answers."
+      },
+      "input": {
+        "path_id": {
+          "lookup": {
+            "table": "paths",
+            "where": {
+              "scenario_id": {
+                "ref": "f2-scen"
+              },
+              "name": "Takes an assigned or chosen lesson"
+            }
+          }
+        },
+        "at_position": 1
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Bill 16 Dec: 'Yes, apply split' (lessons assigned later or chosen freely, plus clips, move to Post-session)"
+      ]
+    },
+    {
+      "key": "f2-clips",
+      "operation": "create_path_at_status",
+      "target": {
+        "table": "paths",
+        "where": {
+          "scenario_id": {
+            "ref": "f2-scen"
+          },
+          "name": "Browses and watches clips"
+        }
+      },
+      "expected": null,
+      "value": {
+        "kind": "variant",
+        "status": "proposed",
+        "summary": "Proposed: the tutor browses session clips and watches them."
+      },
+      "input": {
+        "lane_source_path_id": {
+          "lookup": {
+            "table": "paths",
+            "where": {
+              "scenario_id": {
+                "ref": "f2-scen"
+              },
+              "name": "Takes an assigned or chosen lesson"
+            }
+          }
+        }
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Bill 16 Dec: 'Yes, apply split' (lessons assigned later or chosen freely, plus clips, move to Post-session)"
+      ]
+    },
+    {
+      "key": "f2-watch",
+      "operation": "add_step",
+      "target": {
+        "table": "steps",
+        "where": {
+          "scenario_id": {
+            "ref": "f2-scen"
+          },
+          "name": "Watch a clip"
+        }
+      },
+      "expected": null,
+      "value": {
+        "name": "Watch a clip",
+        "summary": "The tutor browses session clips and watches one."
+      },
+      "input": {
+        "path_id": {
+          "ref": "f2-clips"
+        },
+        "at_position": 2
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Bill 16 Dec: 'Yes, apply split' (lessons assigned later or chosen freely, plus clips, move to Post-session)"
+      ]
+    },
+    {
+      "key": "f2-clips-trim",
+      "operation": "set_path_steps",
+      "target": {
+        "table": "paths",
+        "id": {
+          "ref": "f2-clips"
+        },
+        "withSteps": true
+      },
+      "expected": {
+        "scenario_id": {
+          "ref": "f2-scen"
+        },
+        "step_ids": [
+          {
+            "lookup": {
+              "table": "path_steps",
+              "where": {
+                "path_id": {
+                  "lookup": {
+                    "table": "paths",
+                    "where": {
+                      "scenario_id": {
+                        "ref": "f2-scen"
+                      },
+                      "name": "Takes an assigned or chosen lesson"
+                    }
+                  }
+                },
+                "position": 0
+              }
+            },
+            "field": "step_id"
+          },
+          {
+            "ref": "f2-finish"
+          },
+          {
+            "ref": "f2-watch"
+          }
+        ]
+      },
+      "value": {
+        "step_ids": [
+          {
+            "ref": "f2-watch"
+          }
+        ]
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Bill 16 Dec: 'Yes, apply split' (lessons assigned later or chosen freely, plus clips, move to Post-session)"
+      ]
+    },
+    {
+      "key": "f2-suggest",
+      "operation": "create_path_at_status",
+      "target": {
+        "table": "paths",
+        "where": {
+          "scenario_id": {
+            "ref": "f2-scen"
+          },
+          "name": "Suggests a clip"
+        }
+      },
+      "expected": null,
+      "value": {
+        "kind": "variant",
+        "status": "proposed",
+        "summary": "Proposed: the tutor suggests a moment from their session as a clip for others."
+      },
+      "input": {
+        "lane_source_path_id": {
+          "lookup": {
+            "table": "paths",
+            "where": {
+              "scenario_id": {
+                "ref": "f2-scen"
+              },
+              "name": "Takes an assigned or chosen lesson"
+            }
+          }
+        }
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Bill 16 Dec: 'Yes, apply split' (lessons assigned later or chosen freely, plus clips, move to Post-session)"
+      ]
+    },
+    {
+      "key": "f2-suggest-step",
+      "operation": "add_step",
+      "target": {
+        "table": "steps",
+        "where": {
+          "scenario_id": {
+            "ref": "f2-scen"
+          },
+          "name": "Suggest a clip"
+        }
+      },
+      "expected": null,
+      "value": {
+        "name": "Suggest a clip",
+        "summary": "The tutor suggests a moment from a session as a clip."
+      },
+      "input": {
+        "path_id": {
+          "ref": "f2-suggest"
+        },
+        "at_position": 2
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Bill 16 Dec: 'Yes, apply split' (lessons assigned later or chosen freely, plus clips, move to Post-session)"
+      ]
+    },
+    {
+      "key": "f2-suggest-trim",
+      "operation": "set_path_steps",
+      "target": {
+        "table": "paths",
+        "id": {
+          "ref": "f2-suggest"
+        },
+        "withSteps": true
+      },
+      "expected": {
+        "scenario_id": {
+          "ref": "f2-scen"
+        },
+        "step_ids": [
+          {
+            "lookup": {
+              "table": "path_steps",
+              "where": {
+                "path_id": {
+                  "lookup": {
+                    "table": "paths",
+                    "where": {
+                      "scenario_id": {
+                        "ref": "f2-scen"
+                      },
+                      "name": "Takes an assigned or chosen lesson"
+                    }
+                  }
+                },
+                "position": 0
+              }
+            },
+            "field": "step_id"
+          },
+          {
+            "ref": "f2-finish"
+          },
+          {
+            "ref": "f2-suggest-step"
+          }
+        ]
+      },
+      "value": {
+        "step_ids": [
+          {
+            "ref": "f2-suggest-step"
+          }
+        ]
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Bill 16 Dec: 'Yes, apply split' (lessons assigned later or chosen freely, plus clips, move to Post-session)"
+      ]
+    },
+    {
+      "key": "f2-open",
+      "operation": "rename_step",
+      "target": {
+        "table": "steps",
+        "id": {
+          "lookup": {
+            "table": "path_steps",
+            "where": {
+              "path_id": {
+                "lookup": {
+                  "table": "paths",
+                  "where": {
+                    "scenario_id": {
+                      "ref": "f2-scen"
+                    },
+                    "name": "Takes an assigned or chosen lesson"
+                  }
+                }
+              },
+              "position": 0
+            }
+          },
+          "field": "step_id"
+        }
+      },
+      "expected": {
+        "name": "Step 1",
+        "scenario_id": {
+          "ref": "f2-scen"
+        }
+      },
+      "value": {
+        "name": "Open a lesson"
+      },
+      "input": {
+        "expected_path_steps": [
+          {
+            "path_id": {
+              "lookup": {
+                "table": "paths",
+                "where": {
+                  "scenario_id": {
+                    "ref": "f2-scen"
+                  },
+                  "name": "Takes an assigned or chosen lesson"
+                }
+              }
+            },
+            "position": 0
+          }
+        ]
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Bill 16 Dec: 'Yes, apply split' (lessons assigned later or chosen freely, plus clips, move to Post-session)"
+      ]
+    },
+    {
+      "key": "f2-rt-open",
+      "operation": "upsert_cell_at_status",
+      "target": {
+        "table": "cells",
+        "where": {
+          "path_id": {
+            "lookup": {
+              "table": "paths",
+              "where": {
+                "scenario_id": {
+                  "ref": "f2-scen"
+                },
+                "name": "Takes an assigned or chosen lesson"
+              }
+            }
+          },
+          "lane_id": {
+            "lookup": {
+              "table": "lanes",
+              "where": {
+                "path_id": {
+                  "lookup": {
+                    "table": "paths",
+                    "where": {
+                      "scenario_id": {
+                        "ref": "f2-scen"
+                      },
+                      "name": "Takes an assigned or chosen lesson"
+                    }
+                  }
+                },
+                "name": "Regular Tutor"
+              }
+            }
+          },
+          "step_id": {
+            "ref": "f2-open"
+          },
+          "position": 0
+        }
+      },
+      "expected": null,
+      "value": {
+        "content": "Opens a lesson a supervisor assigned after onboarding, or picks one from the lesson library.",
+        "status": "proposed"
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Bill 16 Dec: 'Yes, apply split' (lessons assigned later or chosen freely, plus clips, move to Post-session)"
+      ]
+    },
+    {
+      "key": "f2-rt-finish",
+      "operation": "upsert_cell_at_status",
+      "target": {
+        "table": "cells",
+        "where": {
+          "path_id": {
+            "lookup": {
+              "table": "paths",
+              "where": {
+                "scenario_id": {
+                  "ref": "f2-scen"
+                },
+                "name": "Takes an assigned or chosen lesson"
+              }
+            }
+          },
+          "lane_id": {
+            "lookup": {
+              "table": "lanes",
+              "where": {
+                "path_id": {
+                  "lookup": {
+                    "table": "paths",
+                    "where": {
+                      "scenario_id": {
+                        "ref": "f2-scen"
+                      },
+                      "name": "Takes an assigned or chosen lesson"
+                    }
+                  }
+                },
+                "name": "Regular Tutor"
+              }
+            }
+          },
+          "step_id": {
+            "ref": "f2-finish"
+          },
+          "position": 0
+        }
+      },
+      "expected": null,
+      "value": {
+        "content": "Finishes the lesson and reads feedback on their answers.",
+        "status": "proposed"
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Bill 16 Dec: 'Yes, apply split' (lessons assigned later or chosen freely, plus clips, move to Post-session)"
+      ]
+    },
+    {
+      "key": "f2-rt-watch",
+      "operation": "upsert_cell_at_status",
+      "target": {
+        "table": "cells",
+        "where": {
+          "path_id": {
+            "ref": "f2-clips"
+          },
+          "lane_id": {
+            "lookup": {
+              "table": "lanes",
+              "where": {
+                "path_id": {
+                  "ref": "f2-clips"
+                },
+                "name": "Regular Tutor"
+              }
+            }
+          },
+          "step_id": {
+            "ref": "f2-watch"
+          },
+          "position": 0
+        }
+      },
+      "expected": null,
+      "value": {
+        "content": "Browses session clips and watches one.",
+        "status": "proposed"
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Bill 16 Dec: 'Yes, apply split' (lessons assigned later or chosen freely, plus clips, move to Post-session)"
+      ]
+    },
+    {
+      "key": "f2-rt-suggest",
+      "operation": "upsert_cell_at_status",
+      "target": {
+        "table": "cells",
+        "where": {
+          "path_id": {
+            "ref": "f2-suggest"
+          },
+          "lane_id": {
+            "lookup": {
+              "table": "lanes",
+              "where": {
+                "path_id": {
+                  "ref": "f2-suggest"
+                },
+                "name": "Regular Tutor"
+              }
+            }
+          },
+          "step_id": {
+            "ref": "f2-suggest-step"
+          },
+          "position": 0
+        }
+      },
+      "expected": null,
+      "value": {
+        "content": "Suggests a moment from their session as a clip.",
+        "status": "proposed"
+      },
+      "evidence": [
+        "PLUS Flow map: every user story by blueprint phase (https://claude.ai/artifact/XAbFvG3M5ufJq6Zvk6T8XX), Bill's rulings 16 Dec 2026",
+        "Bill 16 Dec: 'Yes, apply split' (lessons assigned later or chosen freely, plus clips, move to Post-session)"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "target": {
+        "table": "evidence",
+        "where": {
+          "cell_id": {
+            "ref": "a1-rt-timeout"
+          }
+        }
+      },
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "target": {
+        "table": "evidence",
+        "where": {
+          "cell_id": {
+            "ref": "a2-rt-withdraw"
+          }
+        }
+      },
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "target": {
+        "table": "evidence",
+        "where": {
+          "cell_id": {
+            "ref": "a3-rt-find"
+          }
+        }
+      },
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "target": {
+        "table": "evidence",
+        "where": {
+          "cell_id": {
+            "ref": "a4-rt-upload"
+          }
+        }
+      },
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "target": {
+        "table": "evidence",
+        "where": {
+          "cell_id": {
+            "ref": "a10-rt"
+          }
+        }
+      },
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "target": {
+        "table": "evidence",
+        "where": {
+          "cell_id": {
+            "ref": "a5-rt"
+          }
+        }
+      },
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "target": {
+        "table": "evidence",
+        "where": {
+          "cell_id": {
+            "ref": "a6-rt"
+          }
+        }
+      },
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "target": {
+        "table": "evidence",
+        "where": {
+          "cell_id": {
+            "ref": "a8-lt"
+          }
+        }
+      },
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "target": {
+        "table": "evidence",
+        "where": {
+          "cell_id": {
+            "ref": "a9-rt"
+          }
+        }
+      },
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "target": {
+        "table": "evidence",
+        "where": {
+          "cell_id": {
+            "ref": "c1-rt"
+          }
+        }
+      },
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "target": {
+        "table": "evidence",
+        "where": {
+          "cell_id": {
+            "ref": "c2-rt"
+          }
+        }
+      },
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "target": {
+        "table": "evidence",
+        "where": {
+          "cell_id": {
+            "ref": "c3-rt"
+          }
+        }
+      },
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "target": {
+        "table": "evidence",
+        "where": {
+          "cell_id": "c2000000-0000-4000-8000-000000000037"
+        }
+      },
+      "beforeCount": 1,
+      "afterCount": 2
+    },
+    {
+      "target": {
+        "table": "evidence",
+        "where": {
+          "cell_id": "c2000000-0000-4000-8000-000000000039"
+        }
+      },
+      "beforeCount": 1,
+      "afterCount": 2
+    },
+    {
+      "target": {
+        "table": "evidence",
+        "where": {
+          "cell_id": "f346050e-fcac-4cfa-be73-90c075b6f665"
+        }
+      },
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "target": {
+        "table": "evidence",
+        "where": {
+          "cell_id": "212bffa9-fb98-4dc7-b55b-9370c7648667"
+        }
+      },
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "target": {
+        "table": "evidence",
+        "where": {
+          "cell_id": "a0000000-0000-4000-8000-000000170203"
+        }
+      },
+      "beforeCount": 1,
+      "afterCount": 2
+    },
+    {
+      "target": {
+        "table": "evidence",
+        "where": {
+          "cell_id": "a0000000-0000-4000-8000-000000150303"
+        }
+      },
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "target": {
+        "table": "evidence",
+        "where": {
+          "cell_id": "836e2c08-9c93-42fa-8e7f-25ce0967f348"
+        }
+      },
+      "beforeCount": 1,
+      "afterCount": 3
+    },
+    {
+      "target": {
+        "table": "evidence",
+        "where": {
+          "cell_id": "a0000000-0000-4000-8000-000000130103"
+        }
+      },
+      "beforeCount": 1,
+      "afterCount": 2
+    },
+    {
+      "target": {
+        "table": "evidence",
+        "where": {
+          "cell_id": "a0000000-0000-4000-8000-000000140203"
+        }
+      },
+      "beforeCount": 1,
+      "afterCount": 2
+    },
+    {
+      "target": {
+        "table": "evidence",
+        "where": {
+          "cell_id": "6b670af9-e7ef-449c-8d05-47c60d3b15cb"
+        }
+      },
+      "beforeCount": 1,
+      "afterCount": 2
+    },
+    {
+      "target": {
+        "table": "evidence",
+        "where": {
+          "cell_id": "a0000000-0000-4000-8000-000000180402"
+        }
+      },
+      "beforeCount": 2,
+      "afterCount": 5
+    },
+    {
+      "target": {
+        "table": "evidence",
+        "where": {
+          "cell_id": "a0000000-0000-4000-8000-000000d00303"
+        }
+      },
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "target": {
+        "table": "evidence",
+        "where": {
+          "cell_id": "b3000000-0000-4000-8000-000000000037"
+        }
+      },
+      "beforeCount": 1,
+      "afterCount": 2
+    },
+    {
+      "target": {
+        "table": "evidence",
+        "where": {
+          "cell_id": "c3000000-0000-4000-8000-000000000151"
+        }
+      },
+      "beforeCount": 1,
+      "afterCount": 2
+    },
+    {
+      "target": {
+        "table": "evidence",
+        "where": {
+          "cell_id": "337a1c83-7283-4976-8dc3-5c132e446196"
+        }
+      },
+      "beforeCount": 1,
+      "afterCount": 2
+    },
+    {
+      "target": {
+        "table": "evidence",
+        "where": {
+          "cell_id": "a0000000-0000-4000-8000-000000120203"
+        }
+      },
+      "beforeCount": 1,
+      "afterCount": 2
+    },
+    {
+      "target": {
+        "table": "evidence",
+        "where": {
+          "cell_id": "a0000000-0000-4000-8000-000000110103"
+        }
+      },
+      "beforeCount": 1,
+      "afterCount": 2
+    },
+    {
+      "target": {
+        "table": "evidence",
+        "where": {
+          "cell_id": "a6d81c59-8e8c-4a9f-af65-2c78c3243819"
+        }
+      },
+      "beforeCount": 2,
+      "afterCount": 4
+    },
+    {
+      "target": {
+        "table": "evidence",
+        "where": {
+          "cell_id": "c3000000-0000-4000-8000-000000000101"
+        }
+      },
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "target": {
+        "table": "evidence",
+        "where": {
+          "cell_id": "a0000000-0000-4000-8000-000000110703"
+        }
+      },
+      "beforeCount": 3,
+      "afterCount": 4
+    },
+    {
+      "target": {
+        "table": "evidence",
+        "where": {
+          "cell_id": "901fd493-a529-4458-80b7-f20384e76346"
+        }
+      },
+      "beforeCount": 1,
+      "afterCount": 2
+    },
+    {
+      "target": {
+        "table": "evidence",
+        "where": {
+          "cell_id": "a0000000-0000-4000-8000-0000001f0403"
+        }
+      },
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "target": {
+        "table": "evidence",
+        "where": {
+          "cell_id": "a0000000-0000-4000-8000-0000001c0403"
+        }
+      },
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "target": {
+        "table": "evidence",
+        "where": {
+          "cell_id": "a0000000-0000-4000-8000-000000150203"
+        }
+      },
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "target": {
+        "table": "evidence",
+        "where": {
+          "cell_id": "a0000000-0000-4000-8000-0000001e0103"
+        }
+      },
+      "beforeCount": 1,
+      "afterCount": 2
+    },
+    {
+      "target": {
+        "table": "evidence",
+        "where": {
+          "cell_id": "a0000000-0000-4000-8000-0000001d0103"
+        }
+      },
+      "beforeCount": 2,
+      "afterCount": 3
+    },
+    {
+      "target": {
+        "table": "evidence",
+        "where": {
+          "cell_id": {
+            "ref": "f1-rt-finish"
+          }
+        }
+      },
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "target": {
+        "table": "paths",
+        "where": {
+          "scenario_id": "a0000000-0000-4000-8000-000000000120"
+        }
+      },
+      "beforeCount": 1,
+      "afterCount": 2
+    },
+    {
+      "target": {
+        "table": "paths",
+        "where": {
+          "scenario_id": "a0000000-0000-4000-8000-000000000128"
+        }
+      },
+      "beforeCount": 5,
+      "afterCount": 6
+    },
+    {
+      "target": {
+        "table": "paths",
+        "where": {
+          "scenario_id": "c3000000-0000-4000-8000-000000000001"
+        }
+      },
+      "beforeCount": 3,
+      "afterCount": 6
+    },
+    {
+      "target": {
+        "table": "paths",
+        "where": {
+          "scenario_id": "a0000000-0000-4000-8000-000000000127"
+        }
+      },
+      "beforeCount": 2,
+      "afterCount": 3
+    },
+    {
+      "target": {
+        "table": "paths",
+        "where": {
+          "scenario_id": "a0000000-0000-4000-8000-000000000125"
+        }
+      },
+      "beforeCount": 3,
+      "afterCount": 4
+    },
+    {
+      "target": {
+        "table": "paths",
+        "where": {
+          "scenario_id": "a0000000-0000-4000-8000-000000000202"
+        }
+      },
+      "beforeCount": 2,
+      "afterCount": 3
+    },
+    {
+      "target": {
+        "table": "paths",
+        "where": {
+          "scenario_id": "a0000000-0000-4000-8000-000000000205"
+        }
+      },
+      "beforeCount": 2,
+      "afterCount": 3
+    },
+    {
+      "target": {
+        "table": "paths",
+        "where": {
+          "scenario_id": "a0000000-0000-4000-8000-000000000124"
+        }
+      },
+      "beforeCount": 2,
+      "afterCount": 3
+    },
+    {
+      "target": {
+        "table": "scenarios",
+        "where": {
+          "phase_id": "a0000000-0000-4000-8000-000000000105"
+        }
+      },
+      "beforeCount": 4,
+      "afterCount": 5
+    },
+    {
+      "target": {
+        "table": "paths",
+        "where": {
+          "scenario_id": {
+            "ref": "f2-scen"
+          }
+        }
+      },
+      "beforeCount": 0,
+      "afterCount": 3
+    },
+    {
+      "target": {
+        "table": "cells",
+        "where": {
+          "path_id": "a0000000-0000-4000-8000-000000000802"
+        }
+      },
+      "beforeCount": 24,
+      "afterCount": 25
+    },
+    {
+      "target": {
+        "table": "path_steps",
+        "where": {
+          "path_id": {
+            "ref": "a1-path"
+          }
+        }
+      },
+      "beforeCount": 0,
+      "afterCount": 2
+    },
+    {
+      "target": {
+        "table": "path_steps",
+        "where": {
+          "path_id": {
+            "ref": "a2-path"
+          }
+        }
+      },
+      "beforeCount": 0,
+      "afterCount": 2
+    },
+    {
+      "target": {
+        "table": "path_steps",
+        "where": {
+          "path_id": {
+            "ref": "a3-path"
+          }
+        }
+      },
+      "beforeCount": 0,
+      "afterCount": 3
+    },
+    {
+      "target": {
+        "table": "path_steps",
+        "where": {
+          "path_id": {
+            "ref": "a4-path"
+          }
+        }
+      },
+      "beforeCount": 0,
+      "afterCount": 3
+    },
+    {
+      "target": {
+        "table": "path_steps",
+        "where": {
+          "path_id": {
+            "ref": "a10-path"
+          }
+        }
+      },
+      "beforeCount": 0,
+      "afterCount": 3
+    },
+    {
+      "target": {
+        "table": "path_steps",
+        "where": {
+          "path_id": {
+            "ref": "a5-path"
+          }
+        }
+      },
+      "beforeCount": 0,
+      "afterCount": 2
+    },
+    {
+      "target": {
+        "table": "path_steps",
+        "where": {
+          "path_id": {
+            "ref": "a6-path"
+          }
+        }
+      },
+      "beforeCount": 0,
+      "afterCount": 1
+    },
+    {
+      "target": {
+        "table": "path_steps",
+        "where": {
+          "path_id": {
+            "ref": "a8-path"
+          }
+        }
+      },
+      "beforeCount": 0,
+      "afterCount": 2
+    },
+    {
+      "target": {
+        "table": "path_steps",
+        "where": {
+          "path_id": {
+            "ref": "a9-path"
+          }
+        }
+      },
+      "beforeCount": 0,
+      "afterCount": 2
+    },
+    {
+      "target": {
+        "table": "path_steps",
+        "where": {
+          "path_id": {
+            "ref": "f1-path"
+          }
+        }
+      },
+      "beforeCount": 0,
+      "afterCount": 3
+    },
+    {
+      "target": {
+        "table": "path_steps",
+        "where": {
+          "path_id": "a0000000-0000-4000-8000-000000000802"
+        }
+      },
+      "beforeCount": 3,
+      "afterCount": 4
+    },
+    {
+      "target": {
+        "table": "path_steps",
+        "where": {
+          "path_id": "a0000000-0000-4000-8000-000000000800"
+        }
+      },
+      "beforeCount": 9,
+      "afterCount": 9,
+      "beforeRows": [
+        {
+          "step_id": "a0000000-0000-4000-8000-000000000821",
+          "position": 1
+        },
+        {
+          "step_id": "a0000000-0000-4000-8000-000000000822",
+          "position": 2
+        },
+        {
+          "step_id": "a0000000-0000-4000-8000-000000000823",
+          "position": 3
+        },
+        {
+          "step_id": "a0000000-0000-4000-8000-000000000826",
+          "position": 4
+        },
+        {
+          "step_id": "a0000000-0000-4000-8000-000000000827",
+          "position": 5
+        },
+        {
+          "step_id": "a0000000-0000-4000-8000-000000000824",
+          "position": 6
+        },
+        {
+          "step_id": "a0000000-0000-4000-8000-000000000825",
+          "position": 7
+        },
+        {
+          "step_id": "a0000000-0000-4000-8000-000000000829",
+          "position": 8
+        },
+        {
+          "step_id": "e0000000-0000-4000-8000-000000000603",
+          "position": 9
+        }
+      ],
+      "afterRows": [
+        {
+          "step_id": "a0000000-0000-4000-8000-000000000821",
+          "position": 1
+        },
+        {
+          "step_id": "a0000000-0000-4000-8000-000000000822",
+          "position": 2
+        },
+        {
+          "step_id": "a0000000-0000-4000-8000-000000000823",
+          "position": 3
+        },
+        {
+          "step_id": "a0000000-0000-4000-8000-000000000826",
+          "position": 4
+        },
+        {
+          "step_id": "a0000000-0000-4000-8000-000000000827",
+          "position": 5
+        },
+        {
+          "step_id": "a0000000-0000-4000-8000-000000000824",
+          "position": 6
+        },
+        {
+          "step_id": "a0000000-0000-4000-8000-000000000825",
+          "position": 7
+        },
+        {
+          "step_id": "a0000000-0000-4000-8000-000000000829",
+          "position": 8
+        },
+        {
+          "step_id": "e0000000-0000-4000-8000-000000000603",
+          "position": 9
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "path_steps",
+        "where": {
+          "path_id": "a0000000-0000-4000-8000-000000000808"
+        }
+      },
+      "beforeCount": 5,
+      "afterCount": 5,
+      "beforeRows": [
+        {
+          "step_id": "a0000000-0000-4000-8000-000000000940",
+          "position": 0
+        },
+        {
+          "step_id": "a0000000-0000-4000-8000-000000000941",
+          "position": 1
+        },
+        {
+          "step_id": "a0000000-0000-4000-8000-000000000943",
+          "position": 2
+        },
+        {
+          "step_id": "a0000000-0000-4000-8000-000000000944",
+          "position": 3
+        },
+        {
+          "step_id": "a0000000-0000-4000-8000-000000000945",
+          "position": 4
+        }
+      ],
+      "afterRows": [
+        {
+          "step_id": "a0000000-0000-4000-8000-000000000940",
+          "position": 0
+        },
+        {
+          "step_id": "a0000000-0000-4000-8000-000000000941",
+          "position": 1
+        },
+        {
+          "step_id": "a0000000-0000-4000-8000-000000000943",
+          "position": 2
+        },
+        {
+          "step_id": "a0000000-0000-4000-8000-000000000944",
+          "position": 3
+        },
+        {
+          "step_id": "a0000000-0000-4000-8000-000000000945",
+          "position": 4
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "path_steps",
+        "where": {
+          "path_id": "c3000000-0000-4000-8000-000000000002"
+        }
+      },
+      "beforeCount": 6,
+      "afterCount": 6,
+      "beforeRows": [
+        {
+          "step_id": "c3000000-0000-4000-8000-000000000020",
+          "position": 1
+        },
+        {
+          "step_id": "c3000000-0000-4000-8000-000000000021",
+          "position": 2
+        },
+        {
+          "step_id": "c3000000-0000-4000-8000-000000000022",
+          "position": 3
+        },
+        {
+          "step_id": "c3000000-0000-4000-8000-000000000023",
+          "position": 4
+        },
+        {
+          "step_id": "c3000000-0000-4000-8000-000000000024",
+          "position": 5
+        },
+        {
+          "step_id": "c3000000-0000-4000-8000-000000000025",
+          "position": 6
+        }
+      ],
+      "afterRows": [
+        {
+          "step_id": "c3000000-0000-4000-8000-000000000020",
+          "position": 1
+        },
+        {
+          "step_id": "c3000000-0000-4000-8000-000000000021",
+          "position": 2
+        },
+        {
+          "step_id": "c3000000-0000-4000-8000-000000000022",
+          "position": 3
+        },
+        {
+          "step_id": "c3000000-0000-4000-8000-000000000023",
+          "position": 4
+        },
+        {
+          "step_id": "c3000000-0000-4000-8000-000000000024",
+          "position": 5
+        },
+        {
+          "step_id": "c3000000-0000-4000-8000-000000000025",
+          "position": 6
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "path_steps",
+        "where": {
+          "path_id": "a0000000-0000-4000-8000-000000000807"
+        }
+      },
+      "beforeCount": 4,
+      "afterCount": 4,
+      "beforeRows": [
+        {
+          "step_id": "a0000000-0000-4000-8000-000000000897",
+          "position": 1
+        },
+        {
+          "step_id": "a0000000-0000-4000-8000-000000000898",
+          "position": 2
+        },
+        {
+          "step_id": "a0000000-0000-4000-8000-000000000899",
+          "position": 3
+        },
+        {
+          "step_id": "a0000000-0000-4000-8000-000000000900",
+          "position": 4
+        }
+      ],
+      "afterRows": [
+        {
+          "step_id": "a0000000-0000-4000-8000-000000000897",
+          "position": 1
+        },
+        {
+          "step_id": "a0000000-0000-4000-8000-000000000898",
+          "position": 2
+        },
+        {
+          "step_id": "a0000000-0000-4000-8000-000000000899",
+          "position": 3
+        },
+        {
+          "step_id": "a0000000-0000-4000-8000-000000000900",
+          "position": 4
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "path_steps",
+        "where": {
+          "path_id": "a0000000-0000-4000-8000-000000000805"
+        }
+      },
+      "beforeCount": 2,
+      "afterCount": 2,
+      "beforeRows": [
+        {
+          "step_id": "a0000000-0000-4000-8000-000000000891",
+          "position": 1
+        },
+        {
+          "step_id": "a0000000-0000-4000-8000-000000000892",
+          "position": 2
+        }
+      ],
+      "afterRows": [
+        {
+          "step_id": "a0000000-0000-4000-8000-000000000891",
+          "position": 1
+        },
+        {
+          "step_id": "a0000000-0000-4000-8000-000000000892",
+          "position": 2
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "path_steps",
+        "where": {
+          "path_id": "a0000000-0000-4000-8000-00000000080b"
+        }
+      },
+      "beforeCount": 3,
+      "afterCount": 3,
+      "beforeRows": [
+        {
+          "step_id": "a0000000-0000-4000-8000-000000000960",
+          "position": 1
+        },
+        {
+          "step_id": "a0000000-0000-4000-8000-000000000961",
+          "position": 2
+        },
+        {
+          "step_id": "a0000000-0000-4000-8000-000000000962",
+          "position": 3
+        }
+      ],
+      "afterRows": [
+        {
+          "step_id": "a0000000-0000-4000-8000-000000000960",
+          "position": 1
+        },
+        {
+          "step_id": "a0000000-0000-4000-8000-000000000961",
+          "position": 2
+        },
+        {
+          "step_id": "a0000000-0000-4000-8000-000000000962",
+          "position": 3
+        }
+      ]
+    },
+    {
+      "target": {
+        "table": "path_steps",
+        "where": {
+          "path_id": "a0000000-0000-4000-8000-00000000080d"
+        }
+      },
+      "beforeCount": 7,
+      "afterCount": 7,
+      "beforeRows": [
+        {
+          "step_id": "a0000000-0000-4000-8000-000000000975",
+          "position": 1
+        },
+        {
+          "step_id": "a0000000-0000-4000-8000-000000000976",
+          "position": 2
+        },
+        {
+          "step_id": "a0000000-0000-4000-8000-000000000977",
+          "position": 3
+        },
+        {
+          "step_id": "a0000000-0000-4000-8000-000000000978",
+          "position": 4
+        },
+        {
+          "step_id": "a0000000-0000-4000-8000-00000000097a",
+          "position": 5
+        },
+        {
+          "step_id": "a0000000-0000-4000-8000-000000000979",
+          "position": 6
+        },
+        {
+          "step_id": "a0000000-0000-4000-8000-000000000987",
+          "position": 7
+        }
+      ],
+      "afterRows": [
+        {
+          "step_id": "a0000000-0000-4000-8000-000000000975",
+          "position": 1
+        },
+        {
+          "step_id": "a0000000-0000-4000-8000-000000000976",
+          "position": 2
+        },
+        {
+          "step_id": "a0000000-0000-4000-8000-000000000977",
+          "position": 3
+        },
+        {
+          "step_id": "a0000000-0000-4000-8000-000000000978",
+          "position": 4
+        },
+        {
+          "step_id": "a0000000-0000-4000-8000-00000000097a",
+          "position": 5
+        },
+        {
+          "step_id": "a0000000-0000-4000-8000-000000000979",
+          "position": 6
+        },
+        {
+          "step_id": "a0000000-0000-4000-8000-000000000987",
+          "position": 7
+        }
+      ]
+    }
+  ]
+}

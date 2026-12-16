@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "issue": 803,
+  "operations": [
+    {
+      "key": "f2-p1-status",
+      "operation": "set_path_status",
+      "target": { "table": "paths", "id": "91c39590-b81e-47e7-a64f-102bc5d6f15d" },
+      "expected": { "status": "live", "name": "Takes an assigned or chosen lesson", "scenario_id": "3fa7247a-f54e-4dad-b9ef-ffad33a98bb3", "kind": "happy" },
+      "value": { "status": "proposed" },
+      "evidence": ["Bill 16 Dec 2026: 'Go as recommended' (the scenario RPC creates its first path live; the Continued learning paths are proposed)", "https://github.com/BilLogic/plus-uno-blueprint/issues/803"]
+    }
+  ],
+  "checks": [
+    { "target": { "table": "paths", "where": { "scenario_id": "3fa7247a-f54e-4dad-b9ef-ffad33a98bb3" } }, "beforeCount": 3, "afterCount": 3,
+      "beforeRows": [
+        { "name": "Takes an assigned or chosen lesson", "kind": "happy", "status": "live" },
+        { "name": "Browses and watches clips", "kind": "variant", "status": "proposed" },
+        { "name": "Suggests a clip", "kind": "variant", "status": "proposed" } ],
+      "afterRows": [
+        { "name": "Takes an assigned or chosen lesson", "kind": "happy", "status": "proposed" },
+        { "name": "Browses and watches clips", "kind": "variant", "status": "proposed" },
+        { "name": "Suggests a clip", "kind": "variant", "status": "proposed" } ] }
+  ]
+}
