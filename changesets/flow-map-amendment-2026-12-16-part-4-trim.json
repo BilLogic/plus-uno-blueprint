@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "issue": 803,
+  "operations": [
+    {
+      "key": "f1-trim-survey",
+      "operation": "set_path_steps",
+      "target": { "table": "paths", "id": "e22c05b5-08ff-47d3-9390-8276e5291d56", "withSteps": true },
+      "expected": {
+        "scenario_id": "a0000000-0000-4000-8000-000000000124",
+        "name": "Required before sign-up",
+        "step_ids": ["a0000000-0000-4000-8000-000000000861", "a0000000-0000-4000-8000-000000000862", "a0000000-0000-4000-8000-000000000863", "a376a2f2-2cdc-4789-b0d2-74f834b186d7"]
+      },
+      "value": {
+        "step_ids": ["a0000000-0000-4000-8000-000000000861", "a0000000-0000-4000-8000-000000000862", "a0000000-0000-4000-8000-000000000863"]
+      },
+      "evidence": ["Bill 16 Dec 2026: 'go with ur recommendation on those open matters' (drop the empty Answer the survey column the path copied from Lesson Modules › Standard)", "https://github.com/BilLogic/plus-uno-blueprint/issues/803"]
+    }
+  ],
+  "checks": [
+    { "target": { "table": "path_steps", "where": { "path_id": "e22c05b5-08ff-47d3-9390-8276e5291d56" } }, "beforeCount": 4, "afterCount": 3,
+      "beforeRows": [
+        { "step_id": "a0000000-0000-4000-8000-000000000861", "position": 1 },
+        { "step_id": "a0000000-0000-4000-8000-000000000862", "position": 2 },
+        { "step_id": "a0000000-0000-4000-8000-000000000863", "position": 3 },
+        { "step_id": "a376a2f2-2cdc-4789-b0d2-74f834b186d7", "position": 4 } ],
+      "afterRows": [
+        { "step_id": "a0000000-0000-4000-8000-000000000861", "position": 0 },
+        { "step_id": "a0000000-0000-4000-8000-000000000862", "position": 1 },
+        { "step_id": "a0000000-0000-4000-8000-000000000863", "position": 2 } ] },
+    { "target": { "table": "cells", "where": { "path_id": "e22c05b5-08ff-47d3-9390-8276e5291d56" } }, "beforeCount": 2, "afterCount": 2 },
+    { "target": { "table": "path_steps", "where": { "path_id": "a0000000-0000-4000-8000-000000000802" } }, "beforeCount": 4, "afterCount": 4 }
+  ]
+}
